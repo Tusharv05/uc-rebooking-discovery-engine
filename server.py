@@ -89,13 +89,16 @@ def get_bootstrap() -> dict[str, Any]:
     insights = _load_runtime_insights()
 
     if not (DATA_DIR / "sources.json").exists() and corpus and insights:
-        export_static_data_bundle(
-            corpus_path=ROOT / "corpus.csv",
-            insights_path=ROOT / "extracted_insights.csv",
-            compliance_path=ROOT / "compliance_log.csv",
-            golden_set_path=ROOT / "golden_set.csv",
-            out_dir=DATA_DIR,
-        )
+        try:
+            export_static_data_bundle(
+                corpus_path=ROOT / "corpus.csv",
+                insights_path=ROOT / "extracted_insights.csv",
+                compliance_path=ROOT / "compliance_log.csv",
+                golden_set_path=ROOT / "golden_set.csv",
+                out_dir=DATA_DIR,
+            )
+        except OSError:
+            pass
 
     skeptic_rows = run_skeptic_pass(insights)
     verdict_map = {r["theme_id"]: r["verdict"] for r in skeptic_rows}
@@ -190,12 +193,16 @@ def post_analyze(req: AnalyzeRequest) -> dict[str, Any]:
 @app.get("/api/export-evidence")
 def get_export_evidence() -> PlainTextResponse:
     """Download AI_Evidence_Log.md as Markdown for pasting into the shared Google Doc."""
-    md = generate_ai_evidence_log(
-        corpus_path=ROOT / "corpus.csv",
-        insights_path=ROOT / "extracted_insights.csv",
-        golden_set_path=ROOT / "golden_set.csv",
-        output_path=ROOT / "AI_Evidence_Log.md",
-    )
+    static_md = ROOT / "AI_Evidence_Log.md"
+    try:
+        md = generate_ai_evidence_log(
+            corpus_path=ROOT / "corpus.csv",
+            insights_path=ROOT / "extracted_insights.csv",
+            golden_set_path=ROOT / "golden_set.csv",
+            output_path=Path("/tmp/AI_Evidence_Log.md") if not static_md.parent.exists() else static_md,
+        )
+    except OSError:
+        md = static_md.read_text(encoding="utf-8") if static_md.exists() else "# AI Evidence Log\n"
     return PlainTextResponse(
         content=md,
         media_type="text/markdown; charset=utf-8",
