@@ -121,9 +121,36 @@ def get_bootstrap() -> dict[str, Any]:
     if sources_path.exists():
         sources_list = json.loads(sources_path.read_text(encoding="utf-8")).get("sources", [])
 
+    # Build clickable verbatim quotes per theme (up to 8 verified quotes per theme)
+    theme_quotes: dict[str, list[dict[str, str]]] = {}
+    for item in insights:
+        if item.service_category == "investor_context" or not item.quote_verified or not item.evidence_quote:
+            continue
+        bucket = theme_quotes.setdefault(item.opportunity_theme, [])
+        if len(bucket) < 8:
+            bucket.append(
+                {
+                    "item_id": item.item_id,
+                    "source": item.source_name,
+                    "star_rating": item.star_rating or "unrated",
+                    "date": item.date or "",
+                    "quote": item.evidence_quote,
+                }
+            )
+
+    # Precompute verified answers to all 8 discovery questions from the brief
+    all_8_answers = [asdict(answer_question(label, insights)) for _qid, label in CANONICAL_QUESTIONS]
+
+    # Latest review date in corpus for "last run date" display
+    dates = sorted({c.date for c in corpus if c.date})
+    last_updated = dates[-1] if dates else "2026-12-05"
+
     return {
         "data_mode": "real" if len(corpus) > 0 else "sample",
+        "last_updated": last_updated,
         "canonical_questions": [{"id": qid, "label": label} for qid, label in CANONICAL_QUESTIONS],
+        "all_8_answers": all_8_answers,
+        "theme_quotes": theme_quotes,
         "summary": summary,
         "opportunities": [r.to_dict() for r in opportunities],
         "cuts": cuts,

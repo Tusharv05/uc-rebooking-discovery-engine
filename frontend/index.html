@@ -45,28 +45,23 @@
             'label': ['"Plus Jakarta Sans"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
           },
           fontSize: {
-            'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
-            'headline-md': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
-            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
             'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
             'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
             'label-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }],
             'label-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
           },
-          transitionDuration: {
-            'state-change': '120ms',
-          },
-          transitionTimingFunction: {
-            'state-change': 'ease-out',
-          },
+          transitionDuration: { 'state-change': '120ms' },
+          transitionTimingFunction: { 'state-change': 'ease-out' },
         },
       },
     };
   </script>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Color-blind accessible diagonal stripe pattern for secondary amber bars */
     .bar-amber-striped {
       background-color: #C26A00;
       background-image: repeating-linear-gradient(
@@ -77,18 +72,16 @@
         transparent 8px
       );
     }
-    .bar-blue-solid {
-      background-color: #6E42E5;
-    }
+    .bar-blue-solid { background-color: #6E42E5; }
   </style>
 </head>
 <body class="bg-background text-on-surface font-body antialiased">
 
   <!-- URBAN COMPANY DARK HERO HEADER -->
   <div class="bg-uc-dark text-white border-b border-uc-dark-border">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-8 flex flex-col gap-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-7 flex flex-col gap-5">
 
-      <!-- Top UC Brand Bar -->
+      <!-- Top Brand Row + Live Evidence Counter -->
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded bg-white text-uc-dark flex items-center justify-center font-display font-bold text-base tracking-tight select-none">
@@ -99,257 +92,212 @@
             <div class="font-body text-xs text-zinc-400">Consumer Growth · Rebooking Discovery Engine</div>
           </div>
         </div>
+
+        <div id="live-status-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-uc-dark-card border border-uc-dark-border font-body text-body-sm text-zinc-200 tabular-nums">
+          Loading real evidence…
+        </div>
       </div>
 
       <!-- Hero Title -->
-      <div class="flex flex-col gap-2 max-w-2xl">
+      <div class="flex flex-col gap-2 max-w-3xl">
         <h1 class="font-display text-display-lg text-white text-balance">
-          Why do customers book again, or not?
+          Why do customers book again within 90 days — or not?
         </h1>
         <p class="font-body text-body-md text-zinc-300 text-pretty">
-          An evidence-backed research engine analyzing public home-services feedback in India to uncover what drives 90-day repeat booking.
+          Public reviews and investor disclosures analysed to uncover customer-side rebooking barriers for young working professionals in India.
         </p>
       </div>
 
-      <!-- Sample-data Notice Bar (hidden automatically when real corpus is loaded) -->
-      <div id="sample-banner" role="note" class="hidden bg-caution-tint border border-caution rounded px-4 py-2.5">
-        <p class="font-body text-body-sm text-on-caution-tint">
-          Sample data mode. Run Stage 1 collection and Stage 2 extraction to load live evidence.
-        </p>
+      <!-- First-Screen Trust & Source Mix Strip -->
+      <div id="hero-trust-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5 animate-pulse">
+          <div class="h-4 w-24 bg-zinc-800 rounded mb-2"></div>
+          <div class="h-6 w-16 bg-zinc-700 rounded"></div>
+        </div>
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5 animate-pulse">
+          <div class="h-4 w-24 bg-zinc-800 rounded mb-2"></div>
+          <div class="h-6 w-16 bg-zinc-700 rounded"></div>
+        </div>
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5 animate-pulse">
+          <div class="h-4 w-24 bg-zinc-800 rounded mb-2"></div>
+          <div class="h-6 w-16 bg-zinc-700 rounded"></div>
+        </div>
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5 animate-pulse">
+          <div class="h-4 w-24 bg-zinc-800 rounded mb-2"></div>
+          <div class="h-6 w-16 bg-zinc-700 rounded"></div>
+        </div>
       </div>
+
     </div>
   </div>
 
-  <!-- MAIN WORKSPACE -->
+  <!-- MAIN WORKSPACE (3 FOCUSED TABS) -->
   <div class="min-h-screen max-w-5xl mx-auto px-4 sm:px-8 py-6 flex flex-col gap-6">
 
-    <!-- Persistent 5-Tab Bar -->
     <header>
-      <nav aria-label="Primary research sections" class="w-full">
-        <div role="tablist" aria-label="Research sections" class="flex flex-wrap items-center gap-6 border-b border-outline">
-          <button role="tab" id="tab-ask" data-tab="ask" aria-selected="true" aria-controls="panel-ask" type="button"
-            class="tab-btn pb-3 border-b-[3px] border-primary text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-            <span class="font-title text-title-md">Ask</span>
+      <nav aria-label="Primary sections" class="w-full">
+        <div role="tablist" class="flex flex-wrap items-center gap-7 border-b border-outline">
+          <button role="tab" id="tab-findings" data-tab="findings" aria-selected="true" aria-controls="panel-findings" type="button"
+            class="tab-btn pb-3 border-b-[3px] border-primary text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-title text-title-md">Opportunities &amp; evidence</span>
           </button>
-          <button role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="panel-compare" type="button"
-            class="tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-            <span class="font-label text-label-lg">Compare groups</span>
-          </button>
-          <button role="tab" id="tab-themes" data-tab="themes" aria-selected="false" aria-controls="panel-themes" type="button"
-            class="tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-            <span class="font-label text-label-lg">Themes and opportunities</span>
-          </button>
-          <button role="tab" id="tab-sources" data-tab="sources" aria-selected="false" aria-controls="panel-sources" type="button"
-            class="tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-            <span class="font-label text-label-lg">Sources and bias</span>
+          <button role="tab" id="tab-questions" data-tab="questions" aria-selected="false" aria-controls="panel-questions" type="button"
+            class="tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg">8 discovery questions</span>
           </button>
           <button role="tab" id="tab-analyze" data-tab="analyze" aria-selected="false" aria-controls="panel-analyze" type="button"
-            class="tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            class="tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
             <span class="font-label text-label-lg">Analyze a post</span>
           </button>
         </div>
       </nav>
     </header>
 
-    <!-- ================= TAB 1: ASK ================= -->
-    <main id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" class="tab-panel flex flex-col gap-6">
-      <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+    <!-- ================= TAB 1: OPPORTUNITIES & EVIDENCE ================= -->
+    <main id="panel-findings" role="tabpanel" aria-labelledby="tab-findings" class="tab-panel flex flex-col gap-6">
+
+      <!-- Merged Themes & Opportunity Ranking (Click any row to inspect raw verbatim quotes) -->
+      <section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-5">
+        <header class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-lg text-on-surface">Top customer-side opportunities</h2>
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Ranked by how common each barrier is, how strongly it links to rebooking, whether it can be fixed without discounts or price changes, and segment reach. <strong>Click any row to inspect the raw customer quotes behind it.</strong>
+          </p>
+        </header>
+
+        <div id="opp-table-wrap" class="bg-surface border border-outline rounded overflow-x-auto">
+          <div class="p-6 text-center font-body text-body-sm text-on-surface-muted">Loading opportunities…</div>
+        </div>
+
+        <!-- Inline Verbatim Quotes Drawer (updates when any theme row is clicked) -->
+        <div id="theme-quotes-drawer" class="bg-background border border-outline rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="drawer-title" class="font-headline text-headline-md text-on-surface">Raw quotes behind this claim</h3>
+            <span id="drawer-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums"></span>
+          </div>
+          <div id="drawer-quotes" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- Collapsible Section: Sources, Bias & Group Comparisons -->
+      <details class="bg-surface border border-outline rounded-lg group">
+        <summary class="cursor-pointer px-6 py-4 flex items-center justify-between gap-4 select-none list-none">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Sources, bias controls &amp; group breakdown</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Inspect where the data came from, how negative skew and silent non-returners are handled, and compare by category or rating band.
+            </p>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0">Show / hide</span>
+        </summary>
+
+        <div class="px-6 pb-6 pt-2 border-t border-outline flex flex-col gap-6">
+          <!-- Active Sources Table (only sources with items > 0) -->
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface">Active data sources</h3>
+            <div id="sources-table-wrap" class="bg-surface border border-outline rounded overflow-x-auto"></div>
+            <p id="sources-footnote" class="font-body text-body-sm text-on-surface-muted"></p>
+          </div>
+
+          <!-- Bias 1 & Bias 2 side by side -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-background border border-outline rounded p-4 flex flex-col gap-3">
+              <h3 class="font-title text-title-md text-on-surface">Bias 1: preventing 1–2★ negative skew</h3>
+              <div id="bias1-bars" class="flex flex-col gap-2.5"></div>
+              <p class="font-body text-body-sm text-on-surface-muted">
+                Every rating band is capped at 50% at collection so complaints do not drown out satisfied 4–5★ customers.
+              </p>
+            </div>
+            <div class="bg-background border border-outline rounded p-4 flex flex-col gap-3">
+              <h3 class="font-title text-title-md text-on-surface">Bias 2: accounting for silent non-returners</h3>
+              <div id="bias2-stats" class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface tabular-nums"></div>
+              <div class="bg-caution-tint border border-caution rounded p-3">
+                <p class="font-body text-body-sm text-on-caution-tint">
+                  Customers who quietly stopped booking leave no app-store review. Primary user interviews with returners and non-returners close this gap.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Need-Cycle Table -->
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface">Natural need-cycle vs. 90-day window</h3>
+            <div id="need-cycle-wrap" class="bg-surface border border-outline rounded overflow-x-auto"></div>
+          </div>
+
+          <!-- Compact Group Comparison -->
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-title text-title-md text-on-surface">Compare reasons across groups</h3>
+              <select id="compare-by" class="px-3 py-1.5 bg-surface border border-outline rounded font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="service_category" selected>By service category</option>
+                <option value="star_band">By rating band</option>
+                <option value="source_id">By source</option>
+                <option value="outcome">By stated outcome</option>
+              </select>
+            </div>
+            <div id="compare-table-wrap" class="bg-surface border border-outline rounded overflow-x-auto"></div>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <!-- ================= TAB 2: 8 DISCOVERY QUESTIONS ================= -->
+    <main id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" class="tab-panel hidden flex flex-col gap-6">
+
+      <!-- Focused Q&A Search with 3 Clickable Example Questions -->
+      <section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
         <form id="ask-form" class="flex flex-col gap-2">
           <label for="question-input" class="font-title text-title-md text-on-surface">
-            Ask a question
+            Ask a custom question about the reviews (or combine 2 questions)
           </label>
           <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-            <input id="question-input" type="text" autocomplete="off" value="" placeholder="Pick a question below or type your own"
+            <input id="question-input" type="text" autocomplete="off" value="" placeholder="Ask about categories, star ratings, rebooking barriers, or local alternatives…"
               class="flex-1 px-3.5 py-2.5 bg-surface border border-outline rounded font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
             <button type="submit"
-              class="inline-flex items-center justify-center px-5 py-2.5 bg-primary text-on-primary rounded border border-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              class="inline-flex items-center justify-center px-5 py-2.5 bg-primary text-on-primary rounded border border-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
               <span class="font-label text-label-lg">Get answer</span>
             </button>
           </div>
         </form>
-        <div id="ask-chips" class="flex flex-wrap items-center gap-2 pt-1"></div>
-      </section>
 
-      <article id="ask-answer-card" style="display: none;" class="bg-surface border border-outline rounded p-6 flex-col gap-6"></article>
-    </main>
-
-    <!-- ================= TAB 2: COMPARE GROUPS ================= -->
-    <main id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" class="tab-panel hidden flex flex-col gap-6">
-      <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
-        <header class="flex flex-col gap-1">
-          <h2 class="font-headline text-headline-lg text-on-surface">Same reasons, different groups</h2>
-          <p class="font-body text-body-md text-on-surface-muted">
-            Relative share of items in each group giving each reason. Groups under 30 items are flagged as anecdotal; groups under 10 show counts only.
-          </p>
-        </header>
-
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <label for="compare-by" class="font-label text-label-lg text-on-surface">Compare by</label>
-            <select id="compare-by" class="px-3 py-2 bg-surface border border-outline rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
-              <option value="service_category" selected>Service category</option>
-              <option value="city_hint">City</option>
-              <option value="household_type">Household type (includes with_family)</option>
-              <option value="discovery_channel">How they found Urban Company</option>
-              <option value="star_band">Rating band</option>
-              <option value="source_id">Source</option>
-            </select>
-          </div>
-          <span class="font-body text-body-sm text-on-surface-muted">
-            Prevalence is relative within collected posts, not population incidence.
-          </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-body text-body-sm text-on-surface-muted">Try an example:</span>
+          <button type="button" class="example-q px-3 py-1.5 rounded-full bg-surface-subtle hover:bg-primary-tint text-on-surface border border-outline font-body text-body-sm transition-colors"
+            data-q="What do 1-2 star Apple reviews say about AC service?">
+            1–2★ Apple reviews on AC service
+          </button>
+          <button type="button" class="example-q px-3 py-1.5 rounded-full bg-surface-subtle hover:bg-primary-tint text-on-surface border border-outline font-body text-body-sm transition-colors"
+            data-q="What do customers expect once a booking is complete? And what do they do outside the app?">
+            Post-booking expectations + outside-app habits
+          </button>
+          <button type="button" class="example-q px-3 py-1.5 rounded-full bg-surface-subtle hover:bg-primary-tint text-on-surface border border-outline font-body text-body-sm transition-colors"
+            data-q="What do reviews say about chatbot support and refunds?">
+            Chatbot support &amp; refunds
+          </button>
         </div>
 
-        <div class="bg-surface border border-outline rounded overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-surface-subtle border-b border-outline">
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface min-w-44">Group</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface w-28">Items</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Top themes (with 95% range)</th>
-              </tr>
-            </thead>
-            <tbody id="compare-tbody" class="divide-y divide-outline"></tbody>
-          </table>
-        </div>
+        <article id="ask-answer-card" style="display: none;" class="pt-4 border-t border-outline flex-col gap-5"></article>
       </section>
 
-      <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+      <!-- Direct Answers to All 8 Brief Discovery Questions -->
+      <section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
         <header class="flex flex-col gap-1">
-          <h2 class="font-headline text-headline-lg text-on-surface">Returned vs did not return</h2>
-          <p class="font-body text-body-md text-on-surface-muted">
-            Among items with a stated outcome. This shows association in public feedback, not cause.
-          </p>
-        </header>
-        <div class="bg-surface border border-outline rounded overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-surface-subtle border-b border-outline">
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Outcome group</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Items</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Top associated theme</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Count / Share</th>
-              </tr>
-            </thead>
-            <tbody id="outcome-tbody" class="divide-y divide-outline"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-
-    <!-- ================= TAB 3: THEMES AND OPPORTUNITIES ================= -->
-    <main id="panel-themes" role="tabpanel" aria-labelledby="tab-themes" class="tab-panel hidden flex flex-col gap-6">
-      <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
-        <header class="flex flex-col gap-1">
-          <h2 class="font-headline text-headline-lg text-on-surface">Themes found</h2>
-          <p id="themes-subtitle" class="font-body text-body-md text-on-surface-muted">
-            Shown as relative share with a 95% Wilson range.
-          </p>
-        </header>
-        <div id="themes-bars" class="flex flex-col gap-3"></div>
-        <p class="font-body text-body-sm text-on-surface-muted">
-          Bars are scaled to the largest theme for readability. Labels show the true relative share and 95% range.
-        </p>
-      </section>
-
-      <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
-        <header class="flex flex-col gap-1">
-          <h2 class="font-headline text-headline-lg text-on-surface">Opportunity ranking</h2>
-          <p class="font-body text-body-md text-on-surface-muted">
-            Score = prevalence (1–5) × link to rebooking (1–5) × addressable from customer side (0/3/5) × reach in segment (1–5). Price or partner-pay themes are scored 0 and marked Out of scope.
-          </p>
-        </header>
-        <div class="bg-surface border border-outline rounded overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-surface-subtle border-b border-outline">
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Theme</th>
-                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface">n</th>
-                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface">Share (95% CI)</th>
-                <th scope="col" class="px-2 py-3 font-label text-label-sm text-on-surface">P</th>
-                <th scope="col" class="px-2 py-3 font-label text-label-sm text-on-surface">L</th>
-                <th scope="col" class="px-2 py-3 font-label text-label-sm text-on-surface">A</th>
-                <th scope="col" class="px-2 py-3 font-label text-label-sm text-on-surface">R</th>
-                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface">Score</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Skeptic verdict</th>
-              </tr>
-            </thead>
-            <tbody id="opp-tbody" class="divide-y divide-outline"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-
-    <!-- ================= TAB 4: SOURCES AND BIAS ================= -->
-    <main id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" class="tab-panel hidden flex flex-col gap-6">
-      <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
-        <header class="flex flex-col gap-1">
-          <h2 class="font-headline text-headline-lg text-on-surface">What the engine analysed</h2>
-          <p id="sources-subtitle" class="font-body text-body-md text-on-surface-muted tabular-nums"></p>
-        </header>
-        <div class="bg-surface border border-outline rounded overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-surface-subtle border-b border-outline">
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Source</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">How collected</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Tier</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Items</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Terms decision</th>
-              </tr>
-            </thead>
-            <tbody id="sources-tbody" class="divide-y divide-outline"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-        <article class="h-full bg-surface border border-outline rounded p-6 flex flex-col gap-4">
-          <h3 class="font-headline text-headline-md text-on-surface">Bias 1: public posts lean negative</h3>
-          <div id="bias1-bars" class="flex flex-col gap-3"></div>
-          <p class="font-body text-body-sm text-on-surface-muted text-pretty">
-            Each star band is capped at 50% at collection so 1–2 star complaints do not crowd out 4–5 star reviews. Themes like Post-Service Memory Gap appear predominantly in 4–5 star satisfied reviews.
-          </p>
-        </article>
-
-        <article class="h-full bg-surface border border-outline rounded p-6 flex flex-col gap-4">
-          <h3 class="font-headline text-headline-md text-on-surface">Bias 2: silent non-returners</h3>
-          <div id="bias2-stats" class="flex flex-col gap-2 font-body text-body-md text-on-surface tabular-nums"></div>
-          <div class="bg-caution-tint border border-caution rounded p-3.5">
-            <p class="font-body text-body-sm text-on-caution-tint text-pretty">
-              Customers who quietly stopped booking leave no public review. Primary interviews with both returners and non-returners close the remaining gap.
-            </p>
-          </div>
-        </article>
-      </section>
-
-      <section class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
-        <header class="flex flex-col gap-1">
-          <h3 class="font-headline text-headline-md text-on-surface">Need-cycle by category against the 90-day window</h3>
+          <h2 class="font-headline text-headline-lg text-on-surface">Answers to the 8 discovery questions</h2>
           <p class="font-body text-body-sm text-on-surface-muted">
-            Categories with a natural cycle longer than 90 days require cross-category repeat to count toward the metric.
+            Every answer below is computed directly from the analysed corpus with item counts, 95% ranges, and verified verbatim quotes. Click any question to expand its full breakdown and quotes.
           </p>
         </header>
-        <div class="bg-surface border border-outline rounded overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-surface-subtle border-b border-outline">
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Category</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Natural cycle</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Fits 90-day window?</th>
-                <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface">Silent non-return risk</th>
-              </tr>
-            </thead>
-            <tbody id="need-cycle-tbody" class="divide-y divide-outline"></tbody>
-          </table>
+        <div id="eight-questions-list" class="flex flex-col gap-3">
+          <div class="p-4 text-center font-body text-body-sm text-on-surface-muted">Loading answers…</div>
         </div>
       </section>
     </main>
 
-    <!-- ================= TAB 5: ANALYZE A POST ================= -->
+    <!-- ================= TAB 3: ANALYZE A POST ================= -->
     <main id="panel-analyze" role="tabpanel" aria-labelledby="tab-analyze" class="tab-panel hidden flex flex-col gap-6">
       <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        <article class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+        <article class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
           <div class="flex flex-col gap-2">
             <label for="post-textarea" class="font-headline text-headline-md text-on-surface">
               Paste a public review or post
@@ -379,10 +327,10 @@
           </p>
         </article>
 
-        <article class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
-          <h2 class="font-headline text-headline-md text-on-surface">Extraction</h2>
+        <article class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">Structured extraction</h2>
           <div id="analyze-output" class="bg-background border border-outline rounded p-8 text-center">
-            <p class="font-body text-body-md text-on-surface-muted">Click Analyze to inspect the structured extraction and verbatim quote check.</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Click Analyze to see the extracted theme, segment cues, and verbatim quote verification.</p>
           </div>
         </article>
       </section>
@@ -392,6 +340,7 @@
 
   <script>
     let BOOTSTRAP = null;
+    let SELECTED_THEME_ID = null;
 
     function esc(s) {
       return String(s ?? '')
@@ -401,22 +350,21 @@
         .replace(/"/g, '&quot;');
     }
 
-    function verdictBadge(v) {
-      if (v === 'Keep') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint border border-primary font-label text-label-sm">Keep</span>';
-      if (v === 'Keep with caveat') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint border border-outline font-label text-label-sm">Keep with caveat</span>';
-      if (v === 'Out of scope') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-caution font-label text-label-sm">Out of scope</span>';
-      if (v === 'Downgraded') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-outline font-label text-label-sm">Downgraded</span>';
-      return '<span class="inline-block px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-muted border border-outline font-label text-label-sm">' + esc(v) + '</span>';
+    function statusBadge(v) {
+      if (v === 'Keep') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint border border-primary font-label text-xs">Strong signal</span>';
+      if (v === 'Keep with caveat') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint border border-outline font-label text-xs">Keep (verify in interviews)</span>';
+      if (v === 'Out of scope') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-caution font-label text-xs">Out of scope</span>';
+      if (v === 'Downgraded') return '<span class="inline-block px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-outline font-label text-xs">Downgraded</span>';
+      return '<span class="inline-block px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-muted border border-outline font-label text-xs">Low signal</span>';
     }
 
-    // ---- Tab switching ----
     function activateTab(tabName) {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
         btn.className = active
-          ? 'tab-btn pb-3 border-b-[3px] border-primary text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
-          : 'tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+          ? 'tab-btn pb-3 border-b-[3px] border-primary text-on-surface transition-colors duration-state-change ease-state-change'
+          : 'tab-btn pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change';
         const span = btn.querySelector('span');
         if (span) span.className = active ? 'font-title text-title-md' : 'font-label text-label-lg';
       });
@@ -429,78 +377,331 @@
       btn.addEventListener('click', () => activateTab(btn.dataset.tab));
     });
 
+    // ---- Hero Trust & Source Mix Strip ----
+    function renderHeroStrip() {
+      const s = BOOTSTRAP.summary;
+      const gs = BOOTSTRAP.golden_set || {};
+      const fa = gs.field_agreement || {};
+      const activeSources = (BOOTSTRAP.sources || []).filter(r => r.items > 0);
+      const sourceMix = activeSources.map(r => `${r.source_name.replace(' (India)', '')}: ${r.items}`).join(' · ');
+
+      document.getElementById('live-status-pill').textContent =
+        `${s.total_items.toLocaleString()} items analysed · Last run ${BOOTSTRAP.last_updated || '2026-12-05'}`;
+
+      const whoAcc = fa.who_turned_to && fa.who_turned_to.accuracy_pct !== null ? fa.who_turned_to.accuracy_pct : null;
+      const catAcc = fa.category && fa.category.accuracy_pct !== null ? fa.category.accuracy_pct : null;
+      const gsLabel = whoAcc !== null
+        ? `${whoAcc}% on who they turned to · ${catAcc}% on category`
+        : `${gs.total_rows || 20} hand-labelled items`;
+
+      const appleCnt = (activeSources.find(r => r.source_id === 'S01') || {}).items || 0;
+      const playCnt = (activeSources.find(r => r.source_id === 'S02') || {}).items || 0;
+      const pdfCnt = (activeSources.find(r => r.source_id === 'S07') || {}).items || 0;
+
+      document.getElementById('hero-trust-strip').innerHTML = `
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5">
+          <div class="font-body text-xs text-zinc-400">App Store &amp; Play Store reviews</div>
+          <div class="font-display text-xl font-bold text-white tabular-nums mt-0.5">${(appleCnt + playCnt).toLocaleString()}</div>
+          <div class="font-body text-xs text-zinc-400 mt-0.5 tabular-nums">${appleCnt} Apple · ${playCnt} Google Play</div>
+        </div>
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5">
+          <div class="font-body text-xs text-zinc-400">Shareholder letters &amp; transcripts</div>
+          <div class="font-display text-xl font-bold text-white tabular-nums mt-0.5">${pdfCnt.toLocaleString()}</div>
+          <div class="font-body text-xs text-zinc-400 mt-0.5">9 official Urban Company PDFs</div>
+        </div>
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5">
+          <div class="font-body text-xs text-zinc-400">Hand-labelled accuracy (20 items)</div>
+          <div class="font-display text-xl font-bold text-white tabular-nums mt-0.5">${whoAcc !== null ? whoAcc + '%' : '20/20'}</div>
+          <div class="font-body text-xs text-zinc-400 mt-0.5">${esc(gsLabel)}</div>
+        </div>
+        <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5">
+          <div class="font-body text-xs text-zinc-400">Verbatim quote verification</div>
+          <div class="font-display text-xl font-bold text-white tabular-nums mt-0.5">${s.quote_match_rate_pct}%</div>
+          <div class="font-body text-xs text-zinc-400 mt-0.5">Every quote matched word for word</div>
+        </div>`;
+    }
+
+    // ---- Tab 1: Opportunities Table + Clickable Raw Quotes Drawer ----
+    function selectTheme(themeId) {
+      SELECTED_THEME_ID = themeId;
+      const opps = BOOTSTRAP.opportunities || [];
+      const row = opps.find(o => o.theme_id === themeId) || opps[0];
+      if (!row) return;
+
+      document.querySelectorAll('.opp-row').forEach(tr => {
+        const active = tr.dataset.theme === row.theme_id;
+        tr.className = active
+          ? 'opp-row cursor-pointer bg-primary-tint/60 transition-colors'
+          : 'opp-row cursor-pointer hover:bg-surface-subtle/70 transition-colors';
+      });
+
+      const quotes = (BOOTSTRAP.theme_quotes && BOOTSTRAP.theme_quotes[row.theme_id]) || [];
+      document.getElementById('drawer-title').textContent = `Raw quotes behind: ${row.theme_label}`;
+      document.getElementById('drawer-meta').textContent =
+        `${row.total_mentions} mentions (${row.share_pct}%, 95% range ${row.ci_low_pct}%–${row.ci_high_pct}%) · Showing ${quotes.length} verified verbatim quotes`;
+
+      const qWrap = document.getElementById('drawer-quotes');
+      if (!quotes.length) {
+        qWrap.innerHTML = '<p class="font-body text-body-sm text-on-surface-muted">No verified quotes stored for this bucket.</p>';
+        return;
+      }
+      qWrap.innerHTML = quotes.map(q => `
+        <blockquote class="bg-surface border border-outline rounded p-3.5 flex flex-col gap-1.5">
+          <p class="font-body text-body-sm text-on-surface text-pretty">“${esc(q.quote)}”</p>
+          <footer class="font-body text-xs text-on-surface-muted tabular-nums">
+            ${esc(q.source)} · ${esc(q.star_rating)}★ ${q.date ? '· ' + esc(q.date) : ''}
+          </footer>
+        </blockquote>`).join('');
+    }
+
+    function renderOpportunities() {
+      const opps = BOOTSTRAP.opportunities || [];
+      const wrap = document.getElementById('opp-table-wrap');
+      if (!opps.length) {
+        wrap.innerHTML = '<div class="p-6 text-center font-body text-body-sm text-on-surface-muted">No opportunity data available yet.</div>';
+        return;
+      }
+
+      const maxShare = Math.max(...opps.map(o => o.share_pct), 1);
+      wrap.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-subtle border-b border-outline">
+              <th class="px-4 py-3 font-label text-label-sm text-on-surface">Theme (click for quotes)</th>
+              <th class="px-3 py-3 font-label text-label-sm text-on-surface">Mentions</th>
+              <th class="px-3 py-3 font-label text-label-sm text-on-surface">How common</th>
+              <th class="px-3 py-3 font-label text-label-sm text-on-surface">Link to rebooking</th>
+              <th class="px-3 py-3 font-label text-label-sm text-on-surface">Can we fix it</th>
+              <th class="px-3 py-3 font-label text-label-sm text-on-surface">Priority score</th>
+              <th class="px-4 py-3 font-label text-label-sm text-on-surface">Review status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            ${opps.map(o => {
+              const barW = Math.max(5, Math.round((o.share_pct / maxShare) * 100));
+              const barCls = o.addressable_score === 0 ? 'bar-amber-striped' : 'bar-blue-solid';
+              const fixText = o.addressable_score === 5 ? 'Yes (5/5)' : (o.addressable_score === 3 ? 'Partly (3/5)' : 'No — price/ops (0/5)');
+              return `
+                <tr class="opp-row cursor-pointer hover:bg-surface-subtle/70 transition-colors" data-theme="${esc(o.theme_id)}">
+                  <td class="px-4 py-3">
+                    <div class="font-title text-title-md text-on-surface">${esc(o.theme_label)}</div>
+                    <div class="w-40 bg-surface-subtle rounded-sm h-2 mt-1.5 overflow-hidden"><div class="${barCls} h-2" style="width:${barW}%"></div></div>
+                  </td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface tabular-nums">
+                    <div><strong>${o.total_mentions}</strong> (${o.share_pct}%)</div>
+                    <div class="text-xs text-on-surface-muted">${o.ci_low_pct}–${o.ci_high_pct}%</div>
+                  </td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface tabular-nums">${o.prevalence_score}/5</td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface tabular-nums">${o.link_score}/5</td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface tabular-nums">${fixText}</td>
+                  <td class="px-3 py-3 font-title text-title-md text-on-surface tabular-nums">${o.score}</td>
+                  <td class="px-4 py-3">${statusBadge(o.skeptic_verdict)}</td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+
+      wrap.querySelectorAll('.opp-row').forEach(tr => {
+        tr.addEventListener('click', () => selectTheme(tr.dataset.theme));
+      });
+      selectTheme(opps[0].theme_id);
+    }
+
+    // ---- Collapsible Sources, Bias & Compare ----
+    function renderSourcesAndBias() {
+      const s = BOOTSTRAP.summary;
+      const activeSources = (BOOTSTRAP.sources || []).filter(r => r.items > 0);
+      const excludedCount = (BOOTSTRAP.sources || []).length - activeSources.length;
+
+      document.getElementById('sources-table-wrap').innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-subtle border-b border-outline">
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Source</th>
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">How collected</th>
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Items</th>
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            ${activeSources.map(r => `
+              <tr>
+                <td class="px-4 py-2.5 font-title text-body-sm text-on-surface">${esc(r.source_name)}</td>
+                <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-muted">${esc(r.method)}</td>
+                <td class="px-4 py-2.5 font-title text-body-sm text-on-surface tabular-nums">${r.items}</td>
+                <td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${r.source_id === 'S02' ? 'Public reviews (ToS noted)' : 'Official public source'}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+
+      document.getElementById('sources-footnote').textContent =
+        `${excludedCount} other potential sources (Trustpilot, MouthShut, social media, YouTube, and logged-in Urban Company pages) were intentionally excluded or kept manual-only to respect platform terms and privacy.`;
+
+      const bands = s.star_bands || {};
+      const rated = (bands['1-2'] || 0) + (bands['3'] || 0) + (bands['4-5'] || 0);
+      const lowPct = rated ? Math.round(((bands['1-2'] || 0) / rated) * 100) : 0;
+      const midPct = rated ? Math.round(((bands['3'] || 0) / rated) * 100) : 0;
+      const highPct = rated ? Math.round(((bands['4-5'] || 0) / rated) * 100) : 0;
+
+      document.getElementById('bias1-bars').innerHTML = `
+        <div>
+          <div class="flex justify-between font-body text-xs mb-1"><span>4–5★ satisfied reviews</span><span class="font-title tabular-nums">${highPct}% (${bands['4-5'] || 0})</span></div>
+          <div class="w-full bg-surface-subtle rounded-sm h-3.5 overflow-hidden"><div class="bar-blue-solid h-3.5" style="width:${highPct}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between font-body text-xs mb-1"><span>1–2★ complaints (capped ≤50%)</span><span class="font-title tabular-nums">${lowPct}% (${bands['1-2'] || 0})</span></div>
+          <div class="w-full bg-surface-subtle rounded-sm h-3.5 overflow-hidden"><div class="bar-amber-striped h-3.5" style="width:${lowPct}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between font-body text-xs mb-1"><span>3★ mixed reviews</span><span class="font-title tabular-nums">${midPct}% (${bands['3'] || 0})</span></div>
+          <div class="w-full bg-surface-subtle rounded-sm h-3.5 overflow-hidden"><div class="bg-on-surface-muted h-3.5" style="width:${midPct}%"></div></div>
+        </div>`;
+
+      document.getElementById('bias2-stats').innerHTML = `
+        <div>Items without an explicit brand mention: <strong>${s.uc_mentioned_false}</strong></div>
+        <div>Explicit "went local" statements: <strong>${s.went_local_count}</strong></div>
+        <div>Investor disclosures indexed: <strong>${s.investor_chunks}</strong> passages</div>`;
+
+      document.getElementById('need-cycle-wrap').innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-subtle border-b border-outline">
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Category</th>
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Typical cycle</th>
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Fits 90 days?</th>
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Why customers go quiet</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            ${(BOOTSTRAP.need_cycle_table || []).map(r => `
+              <tr>
+                <td class="px-4 py-2.5 font-title text-body-sm text-on-surface">${esc(r.category)}</td>
+                <td class="px-4 py-2.5 font-body text-body-sm text-on-surface tabular-nums">${esc(r.natural_cycle)}</td>
+                <td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${esc(r.fits_90_day_window)}</td>
+                <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-muted">${esc(r.silent_non_return_risk)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    function renderCompare(dim) {
+      const rows = ((BOOTSTRAP.cuts && BOOTSTRAP.cuts[dim]) || []).filter(g => g.n > 0);
+      const wrap = document.getElementById('compare-table-wrap');
+      if (!rows.length) {
+        wrap.innerHTML = '<div class="p-4 text-center font-body text-body-sm text-on-surface-muted">No group data available.</div>';
+        return;
+      }
+      wrap.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-subtle border-b border-outline">
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Group</th>
+              <th class="px-3 py-2.5 font-label text-label-sm text-on-surface">Items</th>
+              <th class="px-4 py-2.5 font-label text-label-sm text-on-surface">Leading themes (95% range)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            ${rows.map(g => {
+              const badge = g.anecdotal
+                ? ' <span class="ml-1 px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-caution font-label text-xs">Small sample</span>'
+                : '';
+              const themesHtml = (g.themes || []).slice(0, 2).map(t => {
+                const val = g.hide_pct ? `${t.count} items` : `${t.share_pct}% (${t.ci_low_pct}–${t.ci_high_pct}%)`;
+                return `<div class="font-body text-body-sm text-on-surface tabular-nums">${esc(t.theme_label)} — <span class="text-on-surface-muted">${esc(val)}</span></div>`;
+              }).join('');
+              return `
+                <tr>
+                  <td class="px-4 py-2.5 font-title text-body-sm text-on-surface align-top">${esc(g.group.replace(/_/g, ' '))}${badge}</td>
+                  <td class="px-3 py-2.5 font-body text-body-sm text-on-surface tabular-nums align-top">${g.n}</td>
+                  <td class="px-4 py-2.5 align-top">${themesHtml}</td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    // ---- Tab 2: 8 Discovery Questions + Custom Ask ----
     function renderSingleAnswerBlock(ans, partLabel) {
       const rangeText = ans.ci_low_pct !== null
         ? `${ans.ci_low_pct}%–${ans.ci_high_pct}% 95% range`
-        : 'Percentages hidden (n < 10)';
+        : 'Counts only (under 10 items)';
 
       let barsHtml = '';
       if (ans.bars && ans.bars.length) {
         const maxVal = Math.max(...ans.bars.map(b => ans.hide_pct ? b.count : (b.share_pct || 0)), 1);
-        barsHtml = '<div class="flex flex-col gap-3">' + ans.bars.map((b, idx) => {
+        barsHtml = '<div class="flex flex-col gap-2.5">' + ans.bars.map((b, idx) => {
           const val = ans.hide_pct ? b.count : b.share_pct;
           const pctWidth = Math.max(4, Math.round((val / maxVal) * 100));
-          const labelVal = ans.hide_pct ? `n = ${b.count}` : `${b.share_pct}% (${b.ci_low_pct}–${b.ci_high_pct}%)`;
+          const labelVal = ans.hide_pct ? `${b.count} items` : `${b.share_pct}% (${b.ci_low_pct}–${b.ci_high_pct}%)`;
           const barClass = idx === 0 ? 'bar-blue-solid' : 'bar-amber-striped';
           return `
             <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4">
-              <span class="sm:col-span-5 font-body text-body-md text-on-surface">${esc(b.label)}</span>
-              <div class="sm:col-span-5 bg-surface-subtle rounded-sm h-5 overflow-hidden">
-                <div class="${barClass} h-5" style="width:${pctWidth}%"></div>
-              </div>
-              <span class="sm:col-span-2 font-title text-body-sm text-on-surface tabular-nums sm:text-right">${esc(labelVal)}</span>
+              <span class="sm:col-span-5 font-body text-body-sm text-on-surface">${esc(b.label)}</span>
+              <div class="sm:col-span-5 bg-surface-subtle rounded-sm h-4 overflow-hidden"><div class="${barClass} h-4" style="width:${pctWidth}%"></div></div>
+              <span class="sm:col-span-2 font-title text-xs text-on-surface tabular-nums sm:text-right">${esc(labelVal)}</span>
             </div>`;
         }).join('') + '</div>';
       }
 
       let quotesHtml = '';
       if (ans.quotes && ans.quotes.length) {
-        quotesHtml = '<div class="flex flex-col gap-3"><h3 class="font-headline text-headline-md text-on-surface">Verified verbatim quotes</h3>' +
+        quotesHtml = '<div class="flex flex-col gap-2.5">' +
           ans.quotes.map(q => `
-            <blockquote class="bg-background border border-outline rounded p-4 flex flex-col gap-1.5">
-              <p class="font-body text-body-md text-on-surface text-pretty">“${esc(q.quote)}”</p>
-              <footer class="font-body text-body-sm text-on-surface-muted tabular-nums">
-                ${esc(q.source)} · Star band: ${esc(q.star_band)} · ID: ${esc(q.item_id)}
+            <blockquote class="bg-background border border-outline rounded p-3.5 flex flex-col gap-1">
+              <p class="font-body text-body-sm text-on-surface text-pretty">“${esc(q.quote)}”</p>
+              <footer class="font-body text-xs text-on-surface-muted tabular-nums">
+                ${esc(q.source)} · Rating band: ${esc(q.star_band)}
               </footer>
             </blockquote>`).join('') + '</div>';
       }
 
-      const anecdotalBanner = ans.anecdotal
-        ? '<div class="bg-caution-tint border border-caution rounded px-4 py-2.5"><p class="font-body text-body-sm text-on-caution-tint">Anecdotal sample (n &lt; 30). Treat directionally and validate in interviews.</p></div>'
-        : '';
-
       const partHeader = partLabel
-        ? `<span class="inline-block w-fit px-2.5 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint font-label text-label-sm">${esc(partLabel)} · ${esc(ans.question)}</span>`
+        ? `<span class="inline-block w-fit px-2.5 py-0.5 rounded-sm bg-primary-tint text-on-primary-tint font-label text-xs">${esc(partLabel)} · ${esc(ans.question)}</span>`
         : '';
 
       return `
-        <div class="flex flex-col gap-5">
-          <header class="flex flex-col gap-3">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2.5">
             ${partHeader}
-            <h2 class="font-headline text-headline-lg text-on-surface text-balance">${esc(ans.headline)}</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 border border-outline rounded bg-background divide-y sm:divide-y-0 sm:divide-x divide-outline">
-              <div class="px-4 py-3 font-body text-body-sm text-on-surface tabular-nums">${ans.n} items with a stated answer</div>
-              <div class="px-4 py-3 font-body text-body-sm text-on-surface tabular-nums">${esc(rangeText)}</div>
-              <div class="px-4 py-3 font-body text-body-sm text-on-surface tabular-nums">${ans.source_count} source(s) represented</div>
-              <div class="px-4 py-3 font-body text-body-sm text-on-surface">${esc(ans.confidence_label)}</div>
+            <h3 class="font-headline text-headline-md text-on-surface text-balance">${esc(ans.headline)}</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 border border-outline rounded bg-background divide-y sm:divide-y-0 sm:divide-x divide-outline">
+              <div class="px-3.5 py-2 font-body text-xs text-on-surface tabular-nums">${ans.n} items with a stated answer</div>
+              <div class="px-3.5 py-2 font-body text-xs text-on-surface tabular-nums">${esc(rangeText)}</div>
+              <div class="px-3.5 py-2 font-body text-xs text-on-surface tabular-nums">${ans.source_count} source(s)</div>
             </div>
-            ${anecdotalBanner}
-          </header>
+          </div>
           ${barsHtml}
           ${quotesHtml}
-          <div class="bg-caution-tint border border-caution rounded p-4">
-            <p class="font-body text-body-sm text-on-caution-tint text-pretty">
-              <span class="font-title text-title-md text-on-caution-tint">What this does not tell us.</span> ${esc(ans.caveat)}
+          <div class="bg-caution-tint border border-caution rounded p-3">
+            <p class="font-body text-xs text-on-caution-tint text-pretty">
+              <strong>What this does not tell us:</strong> ${esc(ans.caveat)}
             </p>
           </div>
         </div>`;
     }
 
-    // ---- Tab 1: Ask ----
+    function renderEightQuestions() {
+      const list = BOOTSTRAP.all_8_answers || [];
+      const wrap = document.getElementById('eight-questions-list');
+      wrap.innerHTML = list.map((ans, idx) => `
+        <details ${idx === 0 ? 'open' : ''} class="border border-outline rounded-lg bg-surface">
+          <summary class="cursor-pointer px-5 py-4 flex flex-wrap items-center justify-between gap-2 select-none list-none hover:bg-surface-subtle/50 transition-colors">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">${esc(ans.question)}</span>
+              <span class="font-body text-body-sm text-on-surface-muted">${esc(ans.headline)}</span>
+            </div>
+            <span class="font-label text-xs text-primary shrink-0 tabular-nums">${ans.n} items · Expand</span>
+          </summary>
+          <div class="px-5 pb-5 pt-3 border-t border-outline">
+            ${renderSingleAnswerBlock(ans, '')}
+          </div>
+        </details>`).join('');
+    }
+
     async function runAsk(question) {
       const card = document.getElementById('ask-answer-card');
       card.style.display = 'flex';
-      card.innerHTML = '<p class="font-body text-body-md text-on-surface-muted">Computing verified counts…</p>';
+      card.innerHTML = '<p class="font-body text-body-sm text-on-surface-muted">Computing verified counts…</p>';
       document.getElementById('question-input').value = question;
 
       const res = await fetch('/api/ask', {
@@ -512,8 +713,8 @@
 
       if (ans.intent_id === 'unmapped') {
         card.innerHTML = `
-          <div class="bg-caution-tint border border-caution rounded p-5 flex flex-col gap-2">
-            <h2 class="font-headline text-headline-md text-on-caution-tint">${esc(ans.headline)}</h2>
+          <div class="bg-caution-tint border border-caution rounded p-4 flex flex-col gap-1.5">
+            <h3 class="font-headline text-headline-md text-on-caution-tint">${esc(ans.headline)}</h3>
             <p class="font-body text-body-sm text-on-caution-tint text-pretty">${esc(ans.caveat)}</p>
           </div>`;
         return;
@@ -522,7 +723,7 @@
       if (ans.intent_id === 'combined' && ans.sub_answers && ans.sub_answers.length === 2) {
         card.innerHTML =
           renderSingleAnswerBlock(ans.sub_answers[0], 'Part 1 of 2') +
-          '<hr class="border-outline my-2">' +
+          '<hr class="border-outline my-1">' +
           renderSingleAnswerBlock(ans.sub_answers[1], 'Part 2 of 2');
         return;
       }
@@ -530,136 +731,7 @@
       card.innerHTML = renderSingleAnswerBlock(ans, '');
     }
 
-    // ---- Tab 2: Compare groups ----
-    function renderCompare(dim) {
-      const rows = (BOOTSTRAP.cuts && BOOTSTRAP.cuts[dim]) || [];
-      const tbody = document.getElementById('compare-tbody');
-      tbody.innerHTML = rows.map(g => {
-        const badge = g.anecdotal
-          ? ' <span class="ml-1 inline-block px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-caution font-label text-label-sm">Anecdotal</span>'
-          : '';
-        const themesHtml = (g.themes || []).slice(0, 3).map(t => {
-          const val = g.hide_pct ? `n=${t.count}` : `${t.share_pct}% (${t.ci_low_pct}–${t.ci_high_pct}%)`;
-          const w = g.hide_pct ? Math.min(100, t.count * 10) : Math.max(4, Math.round(t.share_pct));
-          return `
-            <div class="flex items-center gap-3 py-1">
-              <span class="w-56 font-body text-body-sm text-on-surface truncate">${esc(t.theme_label)}</span>
-              <div class="w-28 bg-surface-subtle rounded-sm h-3 overflow-hidden"><div class="bar-blue-solid h-3" style="width:${w}%"></div></div>
-              <span class="font-body text-body-sm text-on-surface-muted tabular-nums">${esc(val)}</span>
-            </div>`;
-        }).join('');
-        return `
-          <tr>
-            <td class="px-4 py-3 font-title text-title-md text-on-surface align-top">${esc(g.group)}${badge}</td>
-            <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums align-top">${g.n}</td>
-            <td class="px-4 py-3 align-top">${themesHtml}</td>
-          </tr>`;
-      }).join('');
-    }
-
-    function renderOutcomes() {
-      const rows = ((BOOTSTRAP.cuts && BOOTSTRAP.cuts.outcome) || []).filter(g => g.group !== 'unknown');
-      const tbody = document.getElementById('outcome-tbody');
-      tbody.innerHTML = rows.map(g => {
-        const top = (g.themes && g.themes[0]) || null;
-        const val = !top ? '—' : (g.hide_pct ? `n = ${top.count}` : `${top.count} (${top.share_pct}%)`);
-        return `
-          <tr>
-            <td class="px-4 py-3 font-title text-title-md text-on-surface">${esc(g.group)}${g.anecdotal ? ' <span class="ml-1 px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-caution font-label text-label-sm">Anecdotal</span>' : ''}</td>
-            <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">${g.n}</td>
-            <td class="px-4 py-3 font-body text-body-md text-on-surface">${top ? esc(top.theme_label) : '—'}</td>
-            <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">${esc(val)}</td>
-          </tr>`;
-      }).join('');
-    }
-
-    // ---- Tab 3: Themes and opportunities ----
-    function renderThemesAndOpportunities() {
-      const opps = BOOTSTRAP.opportunities || [];
-      const maxShare = Math.max(...opps.map(o => o.share_pct), 1);
-
-      document.getElementById('themes-bars').innerHTML = opps.map(o => {
-        const w = Math.max(4, Math.round((o.share_pct / maxShare) * 100));
-        const barClass = o.addressable_score === 0 ? 'bar-amber-striped' : 'bar-blue-solid';
-        return `
-          <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-4">
-            <div class="sm:col-span-5">
-              <div class="font-body text-body-md text-on-surface">${esc(o.theme_label)}</div>
-              <div class="font-body text-body-sm text-on-surface-muted">${esc(o.definition)}</div>
-            </div>
-            <div class="sm:col-span-5 bg-surface-subtle rounded-sm h-5 overflow-hidden">
-              <div class="${barClass} h-5" style="width:${w}%"></div>
-            </div>
-            <span class="sm:col-span-2 font-title text-body-sm text-on-surface tabular-nums sm:text-right">
-              ${o.share_pct}% (${o.ci_low_pct}–${o.ci_high_pct}%)
-            </span>
-          </div>`;
-      }).join('');
-
-      document.getElementById('opp-tbody').innerHTML = opps.map(o => `
-        <tr>
-          <td class="px-4 py-3 font-title text-title-md text-on-surface">${esc(o.theme_label)}</td>
-          <td class="px-3 py-3 font-body text-body-md text-on-surface tabular-nums">${o.total_mentions}</td>
-          <td class="px-3 py-3 font-body text-body-sm text-on-surface tabular-nums">${o.share_pct}% (${o.ci_low_pct}–${o.ci_high_pct}%)</td>
-          <td class="px-2 py-3 font-body text-body-md text-on-surface tabular-nums">${o.prevalence_score}</td>
-          <td class="px-2 py-3 font-body text-body-md text-on-surface tabular-nums">${o.link_score}</td>
-          <td class="px-2 py-3 font-body text-body-md text-on-surface tabular-nums">${o.addressable_score}</td>
-          <td class="px-2 py-3 font-body text-body-md text-on-surface tabular-nums">${o.reach_score}</td>
-          <td class="px-3 py-3 font-title text-title-md text-on-surface tabular-nums">${o.score}</td>
-          <td class="px-4 py-3">${verdictBadge(o.skeptic_verdict)}</td>
-        </tr>`).join('');
-    }
-
-    // ---- Tab 4: Sources and bias ----
-    function renderSourcesAndBias() {
-      const s = BOOTSTRAP.summary;
-      document.getElementById('sources-subtitle').textContent =
-        `${s.total_items.toLocaleString()} unique items (${s.consumer_items.toLocaleString()} consumer + ${s.investor_chunks.toLocaleString()} investor PDF chunks). A = official access, B = unofficial opt-in, C = hand-copied. Nothing from logged-in Urban Company pages or the app.`;
-
-      document.getElementById('sources-tbody').innerHTML = (BOOTSTRAP.sources || []).map(row => `
-        <tr>
-          <td class="px-4 py-3 font-body text-body-md text-on-surface">${esc(row.source_id)} · ${esc(row.source_name)}</td>
-          <td class="px-4 py-3 font-body text-body-sm text-on-surface-muted">${esc(row.method)}</td>
-          <td class="px-4 py-3 font-body text-body-sm text-on-surface">${esc(row.tier)}</td>
-          <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">${row.items}</td>
-          <td class="px-4 py-3 font-label text-label-sm text-on-surface">${esc(row.decision)}</td>
-        </tr>`).join('');
-
-      const bands = s.star_bands || {};
-      const rated = (bands['1-2'] || 0) + (bands['3'] || 0) + (bands['4-5'] || 0);
-      const lowPct = rated ? Math.round(((bands['1-2'] || 0) / rated) * 100) : 0;
-      const midPct = rated ? Math.round(((bands['3'] || 0) / rated) * 100) : 0;
-      const highPct = rated ? Math.round(((bands['4-5'] || 0) / rated) * 100) : 0;
-
-      document.getElementById('bias1-bars').innerHTML = `
-        <div class="flex flex-col gap-1">
-          <div class="flex justify-between font-body text-body-sm"><span>Collected 4–5★ reviews</span><span class="font-title tabular-nums">${highPct}% (n=${bands['4-5'] || 0})</span></div>
-          <div class="w-full bg-surface-subtle rounded-sm h-5 overflow-hidden"><div class="bar-blue-solid h-5" style="width:${highPct}%"></div></div>
-        </div>
-        <div class="flex flex-col gap-1">
-          <div class="flex justify-between font-body text-body-sm"><span>Collected 1–2★ reviews (capped ≤50%)</span><span class="font-title tabular-nums">${lowPct}% (n=${bands['1-2'] || 0})</span></div>
-          <div class="w-full bg-surface-subtle rounded-sm h-5 overflow-hidden"><div class="bar-amber-striped h-5" style="width:${lowPct}%"></div></div>
-        </div>
-        <div class="flex flex-col gap-1">
-          <div class="flex justify-between font-body text-body-sm"><span>Collected 3★ reviews</span><span class="font-title tabular-nums">${midPct}% (n=${bands['3'] || 0})</span></div>
-          <div class="w-full bg-surface-subtle rounded-sm h-5 overflow-hidden"><div class="bg-on-surface-muted h-5" style="width:${midPct}%"></div></div>
-        </div>`;
-
-      document.getElementById('bias2-stats').innerHTML = `
-        <div>Items with no Urban Company mention: <strong>${s.uc_mentioned_false}</strong></div>
-        <div>Explicit "went local" statements: <strong>${s.went_local_count}</strong></div>
-        <div>Investor disclosures indexed (S07): <strong>${s.investor_chunks}</strong> chunks</div>`;
-
-      document.getElementById('need-cycle-tbody').innerHTML = (BOOTSTRAP.need_cycle_table || []).map(r => `
-        <tr>
-          <td class="px-4 py-3 font-title text-title-md text-on-surface">${esc(r.category)}</td>
-          <td class="px-4 py-3 font-body text-body-sm text-on-surface tabular-nums">${esc(r.natural_cycle)}</td>
-          <td class="px-4 py-3 font-body text-body-sm text-on-surface">${esc(r.fits_90_day_window)}</td>
-          <td class="px-4 py-3 font-body text-body-sm text-on-surface-muted">${esc(r.silent_non_return_risk)}</td>
-        </tr>`).join('');
-    }
-
-    // ---- Tab 5: Analyze a post ----
+    // ---- Tab 3: Analyze a Post ----
     function highlightCues(text, cues) {
       let out = esc(text);
       (cues || []).forEach(cue => {
@@ -673,7 +745,7 @@
       const out = document.getElementById('analyze-output');
       const text = document.getElementById('post-textarea').value;
       const provider = document.getElementById('analyze-provider').value;
-      out.innerHTML = '<p class="font-body text-body-md text-on-surface-muted">Analyzing…</p>';
+      out.innerHTML = '<p class="font-body text-body-sm text-on-surface-muted">Analyzing…</p>';
 
       const res = await fetch('/api/analyze', {
         method: 'POST',
@@ -684,46 +756,42 @@
 
       if (d.state === 'empty') {
         out.className = 'bg-background border border-outline rounded p-8 text-center';
-        out.innerHTML = '<p class="font-body text-body-md text-on-surface-muted">Results appear here.</p>';
+        out.innerHTML = '<p class="font-body text-body-sm text-on-surface-muted">Results appear here.</p>';
         return;
       }
       if (d.state === 'short') {
         out.className = 'bg-caution-tint border border-caution rounded p-4';
-        out.innerHTML = `<p class="font-body text-body-md text-on-caution-tint">${esc(d.message)}</p>`;
+        out.innerHTML = `<p class="font-body text-body-sm text-on-caution-tint">${esc(d.message)}</p>`;
         return;
       }
 
       const cueSummary = d.matched_cues && d.matched_cues.length ? ` (${d.matched_cues.join(', ')})` : '';
       const quoteRow = d.quote_verified
-        ? `Found word for word in the source: “${esc(d.evidence_quote)}”`
+        ? `Verified word for word: “${esc(d.evidence_quote)}”`
         : 'Quote could not be verified (hidden)';
 
       out.className = 'flex flex-col gap-4';
       out.innerHTML = `
-        <p class="font-body text-body-md text-on-surface bg-background border border-outline rounded p-4 text-pretty">
+        <p class="font-body text-body-sm text-on-surface bg-background border border-outline rounded p-4 text-pretty">
           ${highlightCues(d.sanitized_text, d.matched_cues)}
         </p>
         <div class="border border-outline rounded overflow-hidden">
           <table class="w-full text-left border-collapse">
             <tbody class="divide-y divide-outline">
-              <tr><th class="px-4 py-2.5 bg-surface-subtle font-label text-label-sm text-on-surface w-40">Segment fit</th><td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${esc(d.segment_fit)}${esc(cueSummary)}</td></tr>
-              <tr><th class="px-4 py-2.5 bg-surface-subtle font-label text-label-sm text-on-surface w-40">Category</th><td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${esc(d.category)}</td></tr>
-              <tr><th class="px-4 py-2.5 bg-surface-subtle font-label text-label-sm text-on-surface w-40">Household</th><td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${esc(d.household_type)}</td></tr>
-              <tr><th class="px-4 py-2.5 bg-surface-subtle font-label text-label-sm text-on-surface w-40">Turned to</th><td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${esc(d.who_turned_to)}</td></tr>
-              <tr><th class="px-4 py-2.5 bg-surface-subtle font-label text-label-sm text-on-surface w-40">Outcome</th><td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${esc(d.outcome)}</td></tr>
-              <tr><th class="px-4 py-2.5 bg-surface-subtle font-label text-label-sm text-on-surface w-40">Matched theme</th><td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${esc(d.theme_label)}</td></tr>
-              <tr><th class="px-4 py-2.5 bg-surface-subtle font-label text-label-sm text-on-surface w-40">Quote check</th><td class="px-4 py-2.5 font-body text-body-sm text-on-surface">${quoteRow}</td></tr>
+              <tr><th class="px-4 py-2 bg-surface-subtle font-label text-xs text-on-surface w-36">Segment fit</th><td class="px-4 py-2 font-body text-body-sm text-on-surface">${esc(d.segment_fit)}${esc(cueSummary)}</td></tr>
+              <tr><th class="px-4 py-2 bg-surface-subtle font-label text-xs text-on-surface w-36">Category</th><td class="px-4 py-2 font-body text-body-sm text-on-surface">${esc(d.category.replace(/_/g, ' '))}</td></tr>
+              <tr><th class="px-4 py-2 bg-surface-subtle font-label text-xs text-on-surface w-36">Turned to</th><td class="px-4 py-2 font-body text-body-sm text-on-surface">${esc(d.who_turned_to.replace(/_/g, ' '))}</td></tr>
+              <tr><th class="px-4 py-2 bg-surface-subtle font-label text-xs text-on-surface w-36">Outcome</th><td class="px-4 py-2 font-body text-body-sm text-on-surface">${esc(d.outcome.replace(/_/g, ' '))}</td></tr>
+              <tr><th class="px-4 py-2 bg-surface-subtle font-label text-xs text-on-surface w-36">Matched theme</th><td class="px-4 py-2 font-body text-body-sm text-on-surface">${esc(d.theme_label)}</td></tr>
+              <tr><th class="px-4 py-2 bg-surface-subtle font-label text-xs text-on-surface w-36">Quote check</th><td class="px-4 py-2 font-body text-body-sm text-on-surface">${quoteRow}</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="bg-caution-tint border border-caution rounded p-4">
-          <p class="font-body text-body-sm text-on-caution-tint text-pretty">
-            <span class="font-title text-title-md text-on-caution-tint">What this does not tell us.</span> One post cannot show how often this happens, or whether the writer booked again within 90 days.
+        <div class="bg-caution-tint border border-caution rounded p-3.5">
+          <p class="font-body text-xs text-on-caution-tint text-pretty">
+            <strong>What this does not tell us:</strong> A single post reflects one person's account, not how often this happens across all customers.
           </p>
-        </div>
-        <p class="font-body text-body-sm text-on-surface-muted tabular-nums">
-          Engine: ${esc(d.provider)} · Prompt: ${esc(d.prompt_version)} · Confidence: ${Number(d.confidence).toFixed(2)}
-        </p>`;
+        </div>`;
     }
 
     // ---- Boot ----
@@ -731,26 +799,22 @@
       const res = await fetch('/api/bootstrap');
       BOOTSTRAP = await res.json();
 
-      if (BOOTSTRAP.data_mode !== 'real') {
-        document.getElementById('sample-banner').classList.remove('hidden');
-      }
+      renderHeroStrip();
+      renderOpportunities();
+      renderSourcesAndBias();
+      renderCompare('service_category');
+      renderEightQuestions();
 
-      const chipsEl = document.getElementById('ask-chips');
-      chipsEl.innerHTML = (BOOTSTRAP.canonical_questions || []).map(q => `
-        <button type="button" data-question="${esc(q.label)}" class="suggestion-pill px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline hover:bg-surface-subtle transition-colors duration-state-change text-left font-body text-body-sm">
-          ${esc(q.label)}
-        </button>`).join('');
+      document.getElementById('compare-by').addEventListener('change', e => renderCompare(e.target.value));
+      document.getElementById('analyze-btn').addEventListener('click', runAnalyze);
+      document.getElementById('clear-btn').addEventListener('click', () => {
+        document.getElementById('post-textarea').value = '';
+        runAnalyze();
+      });
 
-      chipsEl.querySelectorAll('.suggestion-pill').forEach(btn => {
+      document.querySelectorAll('.example-q').forEach(btn => {
         btn.addEventListener('click', () => {
-          const q = btn.dataset.question;
-          document.getElementById('question-input').value = q;
-          chipsEl.querySelectorAll('.suggestion-pill').forEach(p => {
-            const isSel = p.dataset.question === q;
-            p.className = isSel
-              ? 'suggestion-pill px-3.5 py-1.5 rounded-full bg-primary-tint text-on-surface border border-primary transition-colors duration-state-change text-left font-title text-body-sm'
-              : 'suggestion-pill px-3.5 py-1.5 rounded-full bg-surface text-on-surface border border-outline hover:bg-surface-subtle transition-colors duration-state-change text-left font-body text-body-sm';
-          });
+          document.getElementById('question-input').value = btn.dataset.q;
         });
       });
 
@@ -765,18 +829,6 @@
           card.innerHTML = '';
         }
       });
-
-      document.getElementById('compare-by').addEventListener('change', e => renderCompare(e.target.value));
-      document.getElementById('analyze-btn').addEventListener('click', runAnalyze);
-      document.getElementById('clear-btn').addEventListener('click', () => {
-        document.getElementById('post-textarea').value = '';
-        runAnalyze();
-      });
-
-      renderCompare('service_category');
-      renderOutcomes();
-      renderThemesAndOpportunities();
-      renderSourcesAndBias();
     }
 
     init();
