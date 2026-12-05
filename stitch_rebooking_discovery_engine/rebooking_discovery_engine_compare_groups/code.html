@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebooking Discovery Engine — Compare groups</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F3F6F7',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#EBF0F2',
+        'outline': '#D5DDE2',
+        'on-surface': '#14213D',
+        'on-surface-muted': '#4A5568',
+        'primary': '#1F5F8B',
+        'primary-hover': '#174A6E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#DCEAF3',
+        'on-primary-tint': '#14213D',
+        'caution': '#B35F00',
+        'on-caution': '#FFFFFF',
+        'caution-tint': '#FBE9D0',
+        'on-caution-tint': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[1024px] max-w-5xl px-page-margin py-8 flex flex-col gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PERSISTENT HEADER -->
+    <header class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">
+            Rebooking Discovery Engine
+          </span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint border border-outline font-label text-label-sm">
+            Target segment: students and early professionals, about 23–27
+          </span>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+          Why do customers book again, or not?
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+          An evidence-backed research notebook reading public feedback on home services in India to understand 90-day repeat booking.
+        </p>
+      </div>
+
+      <!-- Metric Box -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" aria-label="Core metric and guardrails" class="bg-surface border border-outline rounded p-4 flex flex-col gap-3">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty tabular-nums">
+          <span class="font-title text-title-md text-on-surface">Metric:</span> share of customers who complete another booking, in any category, within 90 days of their first completed booking in a month. Repeat customers carry about 84% of net transaction value.
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no discounts or coupons
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no memberships
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no price changes
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no change to professional pay or management
+          </span>
+        </div>
+      </section>
+
+      <!-- 7 Pipeline Steps -->
+      <section aria-label="Analysis pipeline" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Collect</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gather public reviews and forum posts</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Clean</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Remove duplicates and non-service noise</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Extract</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tag category, city, and rebook intent</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Themes</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Group recurring reasons by friction type</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Count</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tally mentions with uncertainty ranges</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Challenge</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Check bias and missing quiet users</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Check</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Link every claim to raw quotes</span>
+        </div>
+      </section>
+
+      <!-- Amber Notice Bar -->
+      <div data-component-id="card-filled" data-component-type="card" data-component-variant="filled" role="note" class="bg-caution-tint border border-caution rounded px-4 py-2.5">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-caution-tint">
+          Prototype. Every number and quote is a placeholder.
+        </p>
+      </div>
+
+      <!-- Persistent 6-Tab Bar -->
+      <nav data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" aria-label="Primary research sections" class="w-full">
+        <div role="tablist" aria-label="Research sections" class="flex flex-wrap items-center gap-6 border-b border-outline">
+          <button role="tab" id="tab-ask" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask</span>
+          </button>
+          <button role="tab" id="tab-compare" aria-selected="true" aria-controls="panel-compare" tabindex="0" type="button" class="pb-3 border-b-[3px] border-primary text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Compare groups</span>
+          </button>
+          <button role="tab" id="tab-themes" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Themes and opportunities</span>
+          </button>
+          <button role="tab" id="tab-sources" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sources and bias</span>
+          </button>
+          <button role="tab" id="tab-evidence" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Evidence log</span>
+          </button>
+          <button role="tab" id="tab-analyze" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze a post</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT: COMPARE GROUPS -->
+    <main id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" class="flex flex-col gap-6">
+
+      <!-- Card 1: Same reasons, different groups -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
+        <header class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            Same reasons, different groups
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Share of items in each group giving each reason. Groups under 30 items are flagged as anecdotal.
+          </p>
+        </header>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <label for="compare-by" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+              Compare by
+            </label>
+            <select id="compare-by" class="px-3 py-2 bg-surface border border-outline rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="category" selected>Service category</option>
+              <option value="city">City (includes anecdotal example)</option>
+              <option value="household">Household type</option>
+              <option value="channel">How they found Urban Company</option>
+            </select>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Switch to City to inspect the Pune (26) anecdotal flag
+          </span>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-subtle border-b border-outline">
+                <th scope="col" class="px-4 py-3 text-on-surface min-w-44">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Group</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface w-24">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Items</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface min-w-36">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Local contact is default</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface min-w-32">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Forgot the app</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface min-w-36">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Landlord handles it</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface min-w-32">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">One-off need</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="group-tbody" class="divide-y divide-outline">
+              <!-- Populated with Service category by default -->
+              <tr>
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Deep cleaning</span>
+                </td>
+                <td class="px-4 py-3 tabular-nums text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">84</span>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 12%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">12%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 22%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">22%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 6%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">6%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 38%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">38%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">AC service</span>
+                </td>
+                <td class="px-4 py-3 tabular-nums text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">58</span>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 31%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">31%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 14%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">14%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 22%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">22%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 9%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">9%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Plumber</span>
+                </td>
+                <td class="px-4 py-3 tabular-nums text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">41</span>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 36%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">36%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 10%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">10%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 25%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">25%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 18%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">18%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-title text-title-md text-on-surface">
+                  <span data-design-text-token="title-md">Salon</span>
+                </td>
+                <td class="px-4 py-3 tabular-nums text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">37</span>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 44%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">44%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 12%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">12%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 0%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">0%</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: 5%;"></div></div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">5%</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Card 2: Returned vs did not return -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
+        <header class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            Returned vs did not return
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">
+            Among items that state an outcome: 71 returned, 94 did not. Association, not cause.
+          </p>
+        </header>
+
+        <div data-component-id="table-comparison" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-subtle border-b border-outline">
+                <th scope="col" class="px-4 py-3 text-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">What they say</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface w-36">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Returned</span>
+                </th>
+                <th scope="col" class="px-4 py-3 text-on-surface w-40">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Did not return</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr>
+                <td class="px-4 py-3 text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Knew the app offers other categories</span></td>
+                <td class="px-4 py-3 tabular-nums text-primary"><span data-design-text-token="title-md" class="font-title text-title-md">41%</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">15%</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Got a reminder or knew what was due</span></td>
+                <td class="px-4 py-3 tabular-nums text-primary"><span data-design-text-token="title-md" class="font-title text-title-md">34%</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">9%</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Need arose within weeks</span></td>
+                <td class="px-4 py-3 tabular-nums text-primary"><span data-design-text-token="title-md" class="font-title text-title-md">44%</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">18%</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Clear record of what was done</span></td>
+                <td class="px-4 py-3 tabular-nums text-primary"><span data-design-text-token="title-md" class="font-title text-title-md">29%</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">11%</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Already had a local contact</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">12%</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">38%</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Landlord or building handles repairs</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">6%</span></td>
+                <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">21%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-caution-tint border border-caution rounded p-4">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-caution-tint text-pretty">
+            <span class="font-title text-title-md text-on-caution-tint">Read with care.</span> Returners may simply have had more needs. The challenge pass flags this, and interviews test it.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var datasets = {
+        category: [
+          { group: "Deep cleaning", items: 84, vals: [12, 22, 6, 38] },
+          { group: "AC service", items: 58, vals: [31, 14, 22, 9] },
+          { group: "Plumber", items: 41, vals: [36, 10, 25, 18] },
+          { group: "Salon", items: 37, vals: [44, 12, 0, 5] }
+        ],
+        city: [
+          { group: "Bengaluru", items: 78, vals: [21, 19, 17, 24] },
+          { group: "Delhi NCR", items: 64, vals: [28, 15, 22, 19] },
+          { group: "Mumbai", items: 52, vals: [24, 16, 20, 21] },
+          { group: "Pune", items: 26, vals: [31, 18, 14, 19], anecdotal: true }
+        ],
+        household: [
+          { group: "Shared flat with flatmates", items: 96, vals: [18, 21, 24, 20] },
+          { group: "Solo studio or 1BHK", items: 68, vals: [29, 16, 14, 23] },
+          { group: "PG or hostel", items: 32, vals: [15, 12, 34, 11] }
+        ],
+        channel: [
+          { group: "Flatmate or friend referral", items: 88, vals: [22, 18, 16, 21] },
+          { group: "Search or app store", items: 74, vals: [31, 19, 14, 25] },
+          { group: "Building notice or sticker", items: 34, vals: [26, 12, 29, 15] }
+        ]
+      };
+
+      var select = document.getElementById("compare-by");
+      var tbody = document.getElementById("group-tbody");
+
+      function cellHtml(pct) {
+        return '<td class="px-4 py-3"><div class="flex flex-col gap-1">' +
+          '<div class="w-full bg-surface-subtle rounded-sm h-1.5 overflow-hidden"><div class="bg-primary h-1.5" style="width: ' + pct + '%;"></div></div>' +
+          '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">' + pct + '%</span>' +
+          '</div></td>';
+      }
+
+      select.addEventListener("change", function () {
+        var rows = datasets[select.value] || datasets.category;
+        tbody.innerHTML = rows.map(function (r) {
+          var badge = r.anecdotal
+            ? ' <span data-design-text-token="label-sm" class="ml-2 inline-block px-2 py-0.5 rounded-sm bg-caution-tint text-on-caution-tint border border-caution font-label text-label-sm">Anecdotal</span>'
+            : '';
+          return '<tr>' +
+            '<td class="px-4 py-3 font-title text-title-md text-on-surface"><span data-design-text-token="title-md">' + r.group + '</span>' + badge + '</td>' +
+            '<td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">' + r.items + '</span></td>' +
+            r.vals.map(cellHtml).join("") +
+            '</tr>';
+        }).join("");
+      });
+    })();
+  </script>
+
+
+</body></html>

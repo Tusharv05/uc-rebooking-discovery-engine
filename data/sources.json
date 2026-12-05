@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-12-05T11:22:53+00:00",
+  "sources": [
+    {
+      "source_id": "S01",
+      "source_name": "Apple App Store (India)",
+      "method": "Public customer-reviews RSS JSON feed (pages 1-10)",
+      "tier": "A (Official public feed)",
+      "items": 480,
+      "terms_checked": "pending",
+      "decision": "use",
+      "reason": "Public feed; no login required; stratified by star band."
+    },
+    {
+      "source_id": "S02",
+      "source_name": "Google Play Store (India)",
+      "method": "google-play-scraper (stratified 1-5 stars) / manual_import.csv fallback",
+      "tier": "B (Unofficial opt-in / manual fallback)",
+      "items": 450,
+      "terms_checked": "pending",
+      "decision": "use",
+      "reason": "Primary Android review signal in India; stratified to counter negativity bias."
+    },
+    {
+      "source_id": "S03",
+      "source_name": "Reddit (UC-related queries)",
+      "method": "Official Reddit API via PRAW (read-only script app)",
+      "tier": "A (Official API / C hand-copied fallback)",
+      "items": 0,
+      "terms_checked": "pending",
+      "decision": "use",
+      "reason": "Rich organic discussions from young professionals in Indian metro subreddits."
+    },
+    {
+      "source_id": "S09",
+      "source_name": "Reddit (Non-UC silent-non-returner proxy)",
+      "method": "Official Reddit API via PRAW (read-only script app)",
+      "tier": "A (Official API / C hand-copied fallback)",
+      "items": 0,
+      "terms_checked": "pending",
+      "decision": "use",
+      "reason": "Counters silent-non-returner bias by capturing alternatives outside UC."
+    },
+    {
+      "source_id": "S04",
+      "source_name": "YouTube Comments",
+      "method": "YouTube Data API v3 (disabled)",
+      "tier": "A (Official API - disabled)",
+      "items": 0,
+      "terms_checked": "pending",
+      "decision": "exclude",
+      "reason": "Excluded by user preference; can be re-enabled in config.yaml if needed."
+    },
+    {
+      "source_id": "S05",
+      "source_name": "Trustpilot / MouthShut / complaint forums",
+      "method": "Manual copy via manual_import.csv only",
+      "tier": "C (Hand-copied only)",
+      "items": 0,
+      "terms_checked": "pending",
+      "decision": "manual only",
+      "reason": "Permitted manual sampling (50-100 items) without violating ToS."
+    },
+    {
+      "source_id": "S06",
+      "source_name": "UC public locality pages (no login)",
+      "method": "Manual copy via manual_import.csv only",
+      "tier": "C (Hand-copied only)",
+      "items": 0,
+      "terms_checked": "pending",
+      "decision": "manual only",
+      "reason": "Strict compliance with no-UC-scraping constraint."
+    },
+    {
+      "source_id": "S07",
+      "source_name": "Shareholder letters & earnings transcripts",
+      "method": "Download public investor PDFs",
+      "tier": "A (Official IR PDFs)",
+      "items": 339,
+      "terms_checked": "extract locally via PyMuPDF",
+      "decision": "Publicly released investor-relations documents only.",
+      "reason": "use"
+    },
+    {
+      "source_id": "S08",
+      "source_name": "News articles citing consumer behaviour",
+      "method": "Manual copy via manual_import.csv only",
+      "tier": "C (Hand-copied only)",
+      "items": 0,
+      "terms_checked": "pending",
+      "decision": "manual only",
+      "reason": "Supplementary context on Indian home-services adoption."
+    },
+    {
+      "source_id": "S10",
+      "source_name": "Competitor app reviews (optional)",
+      "method": "Manual copy via manual_import.csv (optional)",
+      "tier": "C (Hand-copied only)",
+      "items": 0,
+      "terms_checked": "pending",
+      "decision": "manual only",
+      "reason": "Optional comparison if needed."
+    }
+  ],
+  "need_cycle_table": [
+    {
+      "category": "Salon & Grooming",
+      "natural_cycle": "3–6 weeks",
+      "fits_90_day_window": "Yes (2–3x inside 90d)",
+      "silent_non_return_risk": "Medium — switches to neighbourhood salon if slot friction or no nudge."
+    },
+    {
+      "category": "Deep Cleaning (Bathroom / Kitchen / Sofa)",
+      "natural_cycle": "6–12 weeks (shared/bachelor flats)",
+      "fits_90_day_window": "Borderline (1x inside 90d)",
+      "silent_non_return_risk": "High — defaults to daily maid or postpones until move-out/guests."
+    },
+    {
+      "category": "AC & Appliance Servicing",
+      "natural_cycle": "6–12 months (seasonal)",
+      "fits_90_day_window": "No (same-category > 90d)",
+      "silent_non_return_risk": "Very High — must cross-sell another core category within 90 days."
+    },
+    {
+      "category": "Plumbing & Electrical",
+      "natural_cycle": "Ad-hoc / breakdown-driven",
+      "fits_90_day_window": "Unpredictable",
+      "silent_non_return_risk": "Very High — young pros ask landlord, broker, or society electrician first."
+    },
+    {
+      "category": "Pest Control",
+      "natural_cycle": "4–6 months",
+      "fits_90_day_window": "No (same-category > 90d)",
+      "silent_non_return_risk": "High — booked once on move-in, then forgotten."
+    },
+    {
+      "category": "Painting & Carpentry",
+      "natural_cycle": "12–24 months (move-in/out)",
+      "fits_90_day_window": "No (same-category > 90d)",
+      "silent_non_return_risk": "Very High — episodic flat-setup trigger only."
+    }
+  ]
+}

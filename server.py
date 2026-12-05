@@ -1,0 +1,203 @@
+"""FastAPI server for the Stitch-styled Rebooking Discovery Engine v2.
+
+Run locally:
+    uvicorn server:app --reload --port 8000
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from collector.dedupe import load_corpus
+from collector.normalize import normalize_item
+from discovery.analytics import (
+    NEED_CYCLE_TABLE,
+    compute_cuts,
+    compute_opportunity_matrix,
+    summarize_bias_and_signals,
+)
+from discovery.ask import CANONICAL_QUESTIONS, answer_question
+from discovery.export_json import PROMPT_HISTORY, export_static_data_bundle
+from discovery.extractor import extract_single_item, load_extractions
+from discovery.golden_set import evaluate_golden_set, generate_ai_evidence_log
+from discovery.schema import THEME_LABELS
+from discovery.skeptic import run_skeptic_pass
+
+ROOT = Path(__file__).resolve().parent
+FRONTEND_DIR = ROOT / "frontend"
+DATA_DIR = ROOT / "data"
+
+SEGMENT_CUE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("PG", re.compile(r"\bpg\b", re.I)),
+    ("hostel", re.compile(r"\bhostel\b", re.I)),
+    ("bachelor", re.compile(r"\bbachelor\w*\b", re.I)),
+    ("flatmate", re.compile(r"\bflatmate\w*\b", re.I)),
+    ("roommate", re.compile(r"\broommate\w*\b", re.I)),
+    ("student", re.compile(r"\bstudent\w*\b", re.I)),
+    ("first job", re.compile(r"\bfirst\s+job\b", re.I)),
+    ("landlord", re.compile(r"\blandlord\b", re.I)),
+    ("broker", re.compile(r"\bbroker\b", re.I)),
+    ("new city", re.compile(r"\bnew\s+city\b", re.I)),
+    ("working professional", re.compile(r"\bworking\s+professional\w*\b", re.I)),
+    ("living alone", re.compile(r"\bliving\s+alone\b", re.I)),
+    ("rented flat", re.compile(r"\brented\s+flat\b", re.I)),
+    ("shared flat", re.compile(r"\bshared\s+flat\b", re.I)),
+    ("shifting", re.compile(r"\bshift(?:ed|ing)\b", re.I)),
+    ("WFH", re.compile(r"\bwfh\b", re.I)),
+)
+
+app = FastAPI(title="Rebooking Discovery Engine v2")
+
+if DATA_DIR.exists():
+    app.mount("/data", StaticFiles(directory=str(DATA_DIR)), name="data")
+
+
+class AskRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=500)
+
+
+class AnalyzeRequest(BaseModel):
+    text: str = Field(..., max_length=2000)
+    provider: str = Field(default="auto")
+
+
+def _load_runtime_insights():
+    return load_extractions(ROOT / "extracted_insights.csv")
+
+
+@app.get("/")
+def serve_index() -> FileResponse:
+    index_file = FRONTEND_DIR / "index.html"
+    if not index_file.exists():
+        raise HTTPException(status_code=404, detail="frontend/index.html not found")
+    return FileResponse(index_file, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/bootstrap")
+def get_bootstrap() -> dict[str, Any]:
+    """Return all precomputed v2 discovery data in one payload for instant tab switching."""
+    corpus = load_corpus(ROOT / "corpus.csv")
+    insights = _load_runtime_insights()
+
+    if not (DATA_DIR / "sources.json").exists() and corpus and insights:
+        export_static_data_bundle(
+            corpus_path=ROOT / "corpus.csv",
+            insights_path=ROOT / "extracted_insights.csv",
+            compliance_path=ROOT / "compliance_log.csv",
+            golden_set_path=ROOT / "golden_set.csv",
+            out_dir=DATA_DIR,
+        )
+
+    skeptic_rows = run_skeptic_pass(insights)
+    verdict_map = {r["theme_id"]: r["verdict"] for r in skeptic_rows}
+    opportunities = compute_opportunity_matrix(insights, skeptic_verdicts=verdict_map)
+    cuts = compute_cuts(insights)
+    summary = summarize_bias_and_signals(insights)
+    golden_eval = evaluate_golden_set(ROOT / "golden_set.csv")
+
+    sources_list: list[dict[str, Any]] = []
+    sources_path = DATA_DIR / "sources.json"
+    if sources_path.exists():
+        sources_list = json.loads(sources_path.read_text(encoding="utf-8")).get("sources", [])
+
+    return {
+        "data_mode": "real" if len(corpus) > 0 else "sample",
+        "canonical_questions": [{"id": qid, "label": label} for qid, label in CANONICAL_QUESTIONS],
+        "summary": summary,
+        "opportunities": [r.to_dict() for r in opportunities],
+        "cuts": cuts,
+        "sources": sources_list,
+        "need_cycle_table": NEED_CYCLE_TABLE,
+        "skeptic": skeptic_rows,
+        "golden_set": golden_eval,
+        "prompt_versions": PROMPT_HISTORY,
+        "theme_labels": THEME_LABELS,
+    }
+
+
+@app.post("/api/ask")
+def post_ask(req: AskRequest) -> dict[str, Any]:
+    """Deterministic Ask endpoint: all counts, Wilson 95% CIs, and verified quotes computed in code."""
+    insights = _load_runtime_insights()
+    ans = answer_question(req.question, insights)
+    return asdict(ans)
+
+
+@app.post("/api/analyze")
+def post_analyze(req: AnalyzeRequest) -> dict[str, Any]:
+    """Analyze a pasted public review or post (20-2,000 chars). Pasted text is never stored."""
+    cleaned = (req.text or "").strip()
+    if not cleaned:
+        return {"state": "empty"}
+    if len(cleaned) < 20:
+        return {
+            "state": "short",
+            "message": "Add at least a sentence. Paste a review or post of 20 characters or more.",
+        }
+
+    item = normalize_item(
+        source_id="LIVE",
+        source_name="Live Post Analysis",
+        text=cleaned,
+        item_type="live_post",
+        collection_method="interactive",
+        min_text_length=20,
+    )
+    if item is None:
+        return {
+            "state": "short",
+            "message": "Add at least a sentence. Paste a review or post of 20 characters or more.",
+        }
+
+    try:
+        res = extract_single_item(item, provider=req.provider)
+    except Exception:
+        res = extract_single_item(item, provider="baseline")
+
+    matched_cues = [label for label, pat in SEGMENT_CUE_PATTERNS if pat.search(item.text)]
+
+    return {
+        "state": "populated",
+        "sanitized_text": item.text,
+        "matched_cues": matched_cues,
+        "segment_fit": res.segment_fit,
+        "category": res.service_category,
+        "household_type": res.household_type,
+        "who_turned_to": res.who_turned_to,
+        "outcome": res.outcome,
+        "trigger": res.trigger,
+        "theme_id": res.opportunity_theme,
+        "theme_label": THEME_LABELS.get(res.opportunity_theme, res.opportunity_theme),
+        "post_booking_expectation": res.post_booking_expectation,
+        "unmet_need": res.unmet_need,
+        "quote_verified": res.quote_verified,
+        "evidence_quote": res.evidence_quote if res.quote_verified else "",
+        "provider": res.extractor_provider,
+        "prompt_version": res.prompt_version,
+        "confidence": res.confidence,
+    }
+
+
+@app.get("/api/export-evidence")
+def get_export_evidence() -> PlainTextResponse:
+    """Download AI_Evidence_Log.md as Markdown for pasting into the shared Google Doc."""
+    md = generate_ai_evidence_log(
+        corpus_path=ROOT / "corpus.csv",
+        insights_path=ROOT / "extracted_insights.csv",
+        golden_set_path=ROOT / "golden_set.csv",
+        output_path=ROOT / "AI_Evidence_Log.md",
+    )
+    return PlainTextResponse(
+        content=md,
+        media_type="text/markdown; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="AI_Evidence_Log.md"'},
+    )

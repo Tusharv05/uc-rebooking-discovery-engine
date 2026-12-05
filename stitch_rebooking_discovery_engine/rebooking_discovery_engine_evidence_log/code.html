@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebooking Discovery Engine — Evidence log</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F3F6F7',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#EBF0F2',
+        'outline': '#D5DDE2',
+        'on-surface': '#14213D',
+        'on-surface-muted': '#4A5568',
+        'primary': '#1F5F8B',
+        'primary-hover': '#174A6E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#DCEAF3',
+        'on-primary-tint': '#14213D',
+        'caution': '#B35F00',
+        'on-caution': '#FFFFFF',
+        'caution-tint': '#FBE9D0',
+        'on-caution-tint': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[1024px] max-w-5xl px-page-margin py-8 flex flex-col gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PERSISTENT HEADER -->
+    <header class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">
+              Rebooking Discovery Engine
+            </span>
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint border border-outline font-label text-label-sm">
+              Target segment: students and early professionals, about 23–27
+            </span>
+          </div>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="export-log-btn" class="inline-flex items-center justify-center px-4 py-2 bg-surface text-on-surface rounded border border-outline hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Export evidence log as Markdown</span>
+          </button>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+          Why do customers book again, or not?
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+          An evidence-backed research notebook reading public feedback on home services in India to understand 90-day repeat booking.
+        </p>
+      </div>
+
+      <!-- Metric Box -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" aria-label="Core metric and guardrails" class="bg-surface border border-outline rounded p-4 flex flex-col gap-3">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty tabular-nums">
+          <span class="font-title text-title-md text-on-surface">Metric:</span> share of customers who complete another booking, in any category, within 90 days of their first completed booking in a month. Repeat customers carry about 84% of net transaction value.
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no discounts or coupons
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no memberships
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no price changes
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no change to professional pay or management
+          </span>
+        </div>
+      </section>
+
+      <!-- 7 Pipeline Steps -->
+      <section aria-label="Analysis pipeline" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Collect</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gather public reviews and forum posts</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Clean</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Remove duplicates and non-service noise</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Extract</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tag category, city, and rebook intent</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Themes</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Group recurring reasons by friction type</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Count</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tally mentions with uncertainty ranges</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Challenge</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Check bias and missing quiet users</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Check</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Link every claim to raw quotes</span>
+        </div>
+      </section>
+
+      <!-- Amber Notice Bar -->
+      <div data-component-id="card-filled" data-component-type="card" data-component-variant="filled" role="note" class="bg-caution-tint border border-caution rounded px-4 py-2.5">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-caution-tint">
+          Prototype. Every number and quote is a placeholder.
+        </p>
+      </div>
+
+      <!-- Persistent 6-Tab Bar -->
+      <nav data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" aria-label="Primary research sections" class="w-full">
+        <div role="tablist" aria-label="Research sections" class="flex flex-wrap items-center gap-6 border-b border-outline">
+          <button role="tab" id="tab-ask" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask</span>
+          </button>
+          <button role="tab" id="tab-compare" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Compare groups</span>
+          </button>
+          <button role="tab" id="tab-themes" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Themes and opportunities</span>
+          </button>
+          <button role="tab" id="tab-sources" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sources and bias</span>
+          </button>
+          <button role="tab" id="tab-evidence" aria-selected="true" aria-controls="panel-evidence" tabindex="0" type="button" class="pb-3 border-b-[3px] border-primary text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Evidence log</span>
+          </button>
+          <button role="tab" id="tab-analyze" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze a post</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT: EVIDENCE LOG -->
+    <main id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" class="flex flex-col gap-6">
+
+      <!-- Card 1: How we know the engine is reliable -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-6 flex flex-col gap-5">
+        <header class="flex flex-col gap-4">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            How we know the engine is reliable
+          </h2>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 border border-outline rounded bg-background divide-y sm:divide-y-0 sm:divide-x divide-outline">
+            <div class="px-4 py-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">97% quotes found word for word</span>
+            </div>
+            <div class="px-4 py-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">2.1% extractions failed</span>
+            </div>
+            <div class="px-4 py-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">11% two-model disagreement</span>
+            </div>
+            <div class="px-4 py-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">20 hand-labelled items</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="flex flex-col gap-3">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Golden set: engine vs my labels
+          </h3>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline">
+                  <th scope="col" class="px-4 py-3 text-on-surface w-48"><span data-design-text-token="label-sm" class="font-label text-label-sm">Field</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface w-44"><span data-design-text-token="label-sm" class="font-label text-label-sm">Agreement</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Where it failed</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="px-4 py-3 text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">Category</span></td>
+                  <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">19 of 20 (95%)</span></td>
+                  <td class="px-4 py-3 text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">Combined AC and cleaning post</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">Who they turned to</span></td>
+                  <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">16 of 20 (80%)</span></td>
+                  <td class="px-4 py-3 text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">&#34;My guy&#34; read as the app</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">Stated outcome</span></td>
+                  <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">16 of 20 (80%)</span></td>
+                  <td class="px-4 py-3 text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">Hinglish sarcasm read as praise</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">Theme</span></td>
+                  <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">15 of 20 (75%)</span></td>
+                  <td class="px-4 py-3 text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">Complaint coded as a churn reason</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">Need trigger</span></td>
+                  <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">14 of 20 (70%)</span></td>
+                  <td class="px-4 py-3 text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">Season confused with breakdown</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-on-surface"><span data-design-text-token="title-md" class="font-title text-title-md">Segment fit</span></td>
+                  <td class="px-4 py-3 tabular-nums text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">12 of 20 (60%)</span></td>
+                  <td class="px-4 py-3 text-on-surface-muted"><span data-design-text-token="body-md" class="font-body text-body-md">&#34;Flat&#34; alone taken as a segment cue</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+            Segment fit is the weakest field, so headline numbers use explicit and inferred cases only, and the unknown group is shown beside them.
+          </p>
+        </div>
+      </section>
+
+      <!-- Two cards side by side -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Where I rejected or corrected the AI
+          </h3>
+          <ul class="flex flex-col gap-3 list-disc pl-5 text-on-surface">
+            <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Complaint labelled as a reason. A 1★ refund rant was coded &#34;forgot the app&#34;. Corrected. Prompt v1.1 says a complaint is not a churn reason.
+            </li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Student inferred from tone. Rejected. Prompt v1.2 sets segment to unknown unless a cue is quoted.
+            </li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              One cluster, two ideas. &#34;Price sensitivity&#34; mixed habit and cost. Split by hand.
+            </li>
+          </ul>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Challenge pass results
+          </h3>
+          <ul class="flex flex-col gap-3 list-disc pl-5 text-on-surface">
+            <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Landlord handles it: 70% came from one subreddit. Kept with caveat.
+            </li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Reminders drive rebooking: could be reverse cause. Kept with caveat, tested in interviews.
+            </li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Flatmate coordination: only 9 items. Cut.
+            </li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Prompt versions v1, v1.1, v1.2, each logged.
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

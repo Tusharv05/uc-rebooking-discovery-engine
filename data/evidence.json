@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-05T11:22:53+00:00",
+  "data_mode": "real",
+  "prompt_version": "v2.0",
+  "quality_tiles": {
+    "quote_match_rate_pct": 100.0,
+    "failed_extractions": 0,
+    "two_model_disagreement_pct": null,
+    "golden_set_size": 20,
+    "golden_set_labelled": 20
+  },
+  "corrections": [
+    {
+      "item_id": "426efd4a771d1e5f",
+      "source_id": "S01",
+      "notes": "Engine misread UC InstaHelp as competitor_app and coded partner-pay/supplies as slot friction. Partner pay/management is explicitly Out of Scope; also user took 2 services (returned).",
+      "text": "Servers are good at service but the urban company itself is not good and neither is the app.. I have taken two different services from urban"
+    },
+    {
+      "item_id": "e9736eef9db11803",
+      "source_id": "S01",
+      "notes": "False-positive category: engine saw 'tap' in 'utensils under the tap' and tagged plumbing_electrical. Actually InstaHelp (excluded from core metric) + 20+ repeat bookings.",
+      "text": "Instahelp is overrated and flawed at many levels , Other services are good and convenient.. Newly categorisation, gold and standard has Made"
+    },
+    {
+      "item_id": "0e4c46ec1e7fd142",
+      "source_id": "S01",
+      "notes": "Rejected polarity error: 5-star praise ('professional') was coded as quality_and_rebooking_anxiety. Real insight is pre-booking uncertainty on add-on scope ('worried if we could avail additional cleaning services').",
+      "text": "Professional and very co-operative. Had booked for deep cleaning a week ago. Booking was user-friendly and hassle-free. I was worried if we "
+    },
+    {
+      "item_id": "405ca330a9ab50fb",
+      "source_id": "S02",
+      "notes": "Rejected theme: engine matched 'repeat bookings' to post_service_memory_gap, but the customer is explicitly asking for loyalty discounts/offers — must be scored 0 (price_discount_out_of_scope).",
+      "text": "I am giving 3 stars because Urban Company provides attractive offers and discounts mainly to new users and first-time bookings, while loyal "
+    }
+  ],
+  "prompt_versions": [
+    {
+      "version": "v1.0",
+      "date": "2026-12-05",
+      "changes": "Initial 8-theme extraction schema with Gemini/Groq/baseline support."
+    },
+    {
+      "version": "v2.0",
+      "date": "2026-12-05",
+      "changes": "Aligned to PRD v2: added segment_fit (explicit/inferred/unknown/not_target), household_type (incl. with_family comparison), discovery_channel, who_turned_to, outcome, trigger, verbatim quote_verified check, explicit price_discount_out_of_scope (addressable=0), Wilson 95% intervals, P×L×A×R rubric, and Skeptic pass."
+    }
+  ]
+}

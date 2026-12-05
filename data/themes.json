@@ -1,0 +1,168 @@
+[
+  {
+    "id": "coordination_and_slot_friction",
+    "name": "Schedule & Slot Coordination Friction",
+    "definition": "Busy office/WFH schedules clash with slot scarcity, reschedules, late arrivals, or flatmate/landlord coordination.",
+    "share_pct": 20.4,
+    "ci_low_pct": 17.9,
+    "ci_high_pct": 23.1,
+    "n": 189,
+    "representative_item_ids": [
+      "c37625a1f69570ba",
+      "1d3c45bf7a464208",
+      "fd9930e27f236f02",
+      "f05d489966f6a94a",
+      "89439c96c03c4e79"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "quality_and_rebooking_anxiety",
+    "name": "Professional Consistency & Rebook Anxiety",
+    "definition": "Inconsistent execution or inability to rebook the same trusted technician makes repeat booking feel risky.",
+    "share_pct": 10.7,
+    "ci_low_pct": 8.8,
+    "ci_high_pct": 12.8,
+    "n": 99,
+    "representative_item_ids": [
+      "14e8c79787eafa89",
+      "f39bafe1b10f4a93",
+      "58d5d5482ce40433",
+      "e594fc7eaabf04c9",
+      "312c91ecd33288b4"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "post_service_memory_gap",
+    "name": "Post-Service Memory Gap",
+    "definition": "Customer completes a booking happily and moves on with their week with no cue or timeline for the next home need.",
+    "share_pct": 22.5,
+    "ci_low_pct": 20.0,
+    "ci_high_pct": 25.3,
+    "n": 209,
+    "representative_item_ids": [
+      "a8ac8f0ad1f4e195",
+      "6f72f267d4fd85c8",
+      "b764baaa125a1e15",
+      "7bc2133f9257ba5c",
+      "eebbac54b5e48043"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "post_service_support_and_warranty_friction",
+    "name": "Post-Booking Support & Follow-Up Friction",
+    "definition": "Difficulty resolving post-service issues or follow-ups erodes trust for future bookings.",
+    "share_pct": 11.0,
+    "ci_low_pct": 9.1,
+    "ci_high_pct": 13.2,
+    "n": 102,
+    "representative_item_ids": [
+      "b3bc8883af2f6139",
+      "8fc58ad356438b29",
+      "16bf67dc23129d4c",
+      "ddce6a1e6c5f5468",
+      "996db29df2e86c9f"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "single_category_mental_model",
+    "name": "Unsure if Urban Company covers other home problems",
+    "definition": "Customer anchors Urban Company to one service (e.g. AC or salon) and does not realize or cannot easily see whether it solves other home problems.",
+    "share_pct": 5.8,
+    "ci_low_pct": 4.5,
+    "ci_high_pct": 7.5,
+    "n": 54,
+    "representative_item_ids": [
+      "128820ba17db87a3",
+      "853f4ddf3009d7a1",
+      "27c1d25957a9fa55",
+      "ad99737c14166343",
+      "683215ec53684a88"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "upfront_scope_and_addon_clarity",
+    "name": "Upfront Scope & Add-On Clarity",
+    "definition": "Uncertainty around what is included in a service vs. add-on/spare-part quotes creates hesitation (solvable via clarity, not price cuts).",
+    "share_pct": 1.8,
+    "ci_low_pct": 1.1,
+    "ci_high_pct": 2.9,
+    "n": 17,
+    "representative_item_ids": [
+      "9e0052cb01bfe511",
+      "5dc9bf4219457b40",
+      "b1c9cc78d0a9b709",
+      "8aea28f0dbebae23",
+      "7eb5febfdb99e9ed"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "local_trust_and_habit_default",
+    "name": "Local & Househelp Habit Default",
+    "definition": "Customer defaults to a regular maid, local technician, landlord contact, or society WhatsApp group instead of opening the app.",
+    "share_pct": 1.6,
+    "ci_low_pct": 1.0,
+    "ci_high_pct": 2.6,
+    "n": 15,
+    "representative_item_ids": [
+      "4a2ee10e02a428de",
+      "441d923abf4f18f7",
+      "f33951c1b3f383e3",
+      "6b285e2ec3dc2a52",
+      "350d4f7046e417af"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "move_in_seasonal_episodic_only",
+    "name": "Episodic Move-In / Seasonal-Only Usage",
+    "definition": "Usage spikes only during flat shifting or peak summer AC season, leaving long gaps beyond 90 days.",
+    "share_pct": 0.1,
+    "ci_low_pct": 0.0,
+    "ci_high_pct": 0.6,
+    "n": 1,
+    "representative_item_ids": [
+      "62b570640f3f1137"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "other",
+    "name": "Other / General Feedback",
+    "definition": "General praise, app bugs, or feedback without a specific repeat-booking barrier.",
+    "share_pct": 20.3,
+    "ci_low_pct": 17.8,
+    "ci_high_pct": 23.0,
+    "n": 188,
+    "representative_item_ids": [
+      "f574f448c8eb0a88",
+      "8784bf5b0be52047",
+      "dcfd3074df87ed4b",
+      "3cdea42e0535828a",
+      "9651c8f55088c645"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
+    "id": "price_discount_out_of_scope",
+    "name": "Price / Discount / Fee Complaints (Out of Scope)",
+    "definition": "Complaints requiring lower prices, coupons, memberships, or partner-payout changes — explicitly out of scope.",
+    "share_pct": 5.8,
+    "ci_low_pct": 4.5,
+    "ci_high_pct": 7.5,
+    "n": 54,
+    "representative_item_ids": [
+      "f0d404d7f4e24427",
+      "c1ffd8af40492a6e",
+      "b102780331107c18",
+      "cd7f3b2bd49537e3",
+      "3c149b4064bab4f8"
+    ],
+    "cluster_origin": "codebook_v2"
+  }
+]

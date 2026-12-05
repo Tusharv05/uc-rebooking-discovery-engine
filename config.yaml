@@ -1,0 +1,144 @@
+# Stage 1 Review Collector Configuration
+# Target segment: Students & young working professionals (23-27, bachelors,
+# PG / hostel / shared-flat / rented-flat residents in Indian metro cities).
+
+general:
+  lookback_days: 365
+  min_text_length: 20
+  near_dedupe_threshold: 0.90
+  corpus_path: "corpus.csv"
+  run_log_path: "run_log.csv"
+  report_path: "collection_report.md"
+  compliance_log_path: "compliance_log.csv"
+
+rate_limit:
+  min_delay_seconds: 1.5
+  max_retries: 3
+  backoff_base_seconds: 2.0
+  max_consecutive_failures: 3
+  request_timeout_seconds: 15
+  user_agent: "DiscoveryEngineCollector/1.0 (public-research; non-commercial)"
+
+sources:
+  apple:
+    enabled: true
+    source_id: "S01"
+    source_name: "Apple App Store (India)"
+    # Numeric Urban Company App ID from https://apps.apple.com/in/app/urban-company-prev-urbanclap/id1032480595
+    app_id: "1032480595"
+    country: "in"
+    max_pages: 10
+    cap: 500
+    max_star_band_share: 0.50
+
+  reddit:
+    enabled: true
+    uc_source_id: "S03"
+    uc_source_name: "Reddit (UC-related)"
+    nonuc_source_id: "S09"
+    nonuc_source_name: "Reddit (Non-UC silent-non-returner proxy)"
+    uc_cap: 300
+    nonuc_cap: 150
+    posts_per_query: 10
+    max_comments_per_post: 40
+    subreddits:
+      - bangalore
+      - mumbai
+      - pune
+      - hyderabad
+      - delhi
+      - gurgaon
+      - chennai
+      - kolkata
+      - noida
+      - india
+      - IndiaHomeMaintenance
+
+  google_play:
+    enabled: true
+    source_id: "S02"
+    source_name: "Google Play Store (India)"
+    # Urban Company Android package ID on Google Play Store
+    app_id: "com.urbanclap.urbanclap"
+    country: "in"
+    lang: "en"
+    cap: 450
+    max_star_band_share: 0.50
+
+  youtube:
+    enabled: false
+    source_id: "S04"
+    source_name: "YouTube Comments"
+    cap: 250
+    max_comments_per_video: 500
+    video_ids: []
+
+  manual:
+    enabled: true
+    input_path: "manual_import.csv"
+
+  pdf:
+    enabled: true
+    source_id: "S07"
+    source_name: "Public Investor Docs & Transcripts"
+    input_dir: "data/pdfs"
+    chunk_words: 500
+
+queries:
+  # Urban Company specific queries (PRD 4.2 + young working professional cues)
+  uc:
+    - "urban company"
+    - "urbanclap"
+    - "urban company deep cleaning"
+    - "urban company ac service"
+    - "urban company plumber"
+    - "urban company vs local"
+    - "urban company PG"
+    - "urban company bachelor"
+    - "urban company flat"
+    - "urban company cancelled"
+    - "urban company rebook"
+    - "urban company worth it"
+    - "urban company rented flat"
+
+  # Non-UC queries: silent-non-returner proxy (where young professionals turn outside UC)
+  nonuc:
+    - "plumber recommendation flat"
+    - "who do you call for AC service"
+    - "deep cleaning before moving out"
+    - "new city how to find electrician"
+    - "landlord won't repair AC"
+    - "PG flatmates cleaning split"
+    - "local plumber vs app"
+    - "reliable cleaner for flat"
+    - "how do you find a technician in a new city"
+    - "bachelor cleaning flat"
+    - "maid vs deep cleaning flat"
+    - "living alone home repair"
+
+  # Segment-led queries: students & early-career working professionals (23-27)
+  segment:
+    - "first job new city flat help"
+    - "PG room cleaning"
+    - "shifting to Bangalore flat setup"
+    - "college hostel repair who to call"
+    - "working professional flat cleaning"
+    - "shared flat chores flatmate"
+    - "rented apartment move in cleaning"
+
+# Keyword cues tracked in collection_report.md (rough pre-check before LLM extraction)
+segment_cues:
+  - "PG"
+  - "hostel"
+  - "bachelor"
+  - "flatmate"
+  - "roommate"
+  - "student"
+  - "first job"
+  - "landlord"
+  - "broker"
+  - "new city"
+  - "working professional"
+  - "living alone"
+  - "rented flat"
+  - "shifting"

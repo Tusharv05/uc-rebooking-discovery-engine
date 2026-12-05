@@ -1,0 +1,11 @@
+source_id,source_name,method,terms_checked,date_checked,clause_or_note,decision,reason
+S01,Apple App Store (India),Public customer-reviews RSS JSON feed (pages 1-10),,,"Public unauthenticated Apple RSS feed; polite >=1.5s delay.",use,"Public feed; no login required; stratified by star band."
+S02,Google Play Store (India),google-play-scraper (stratified 1-5 stars) / manual_import.csv fallback,,,"Unofficial library fetches public non-logged-in reviews; log ToS risk and keep manual fallback.",use,"Primary Android review signal in India; stratified to counter negativity bias."
+S03,Reddit (UC-related queries),Official Reddit API via PRAW (read-only script app),,,"Official OAuth script app; respects rate limits; no usernames stored.",use,"Rich organic discussions from young professionals in Indian metro subreddits."
+S09,Reddit (Non-UC silent-non-returner proxy),Official Reddit API via PRAW (read-only script app),,,"Official OAuth script app; non-UC & segment-led queries.",use,"Counters silent-non-returner bias by capturing alternatives outside UC."
+S04,YouTube Comments,YouTube Data API v3 (disabled),,,"Disabled per project scope (Google Play + Apple + Reddit prioritized).",exclude,"Excluded by user preference; can be re-enabled in config.yaml if needed."
+S05,Trustpilot / MouthShut / complaint forums,Manual copy via manual_import.csv only,,,"Site terms restrict automated scraping; no scraper implemented.",manual only,"Permitted manual sampling (50-100 items) without violating ToS."
+S06,UC public locality pages (no login),Manual copy via manual_import.csv only,,,"Never access logged-in UC pages or app endpoints.",manual only,"Strict compliance with no-UC-scraping constraint."
+S07,Shareholder letters & earnings transcripts,Download public investor PDFs, extract locally via PyMuPDF,,,"Publicly released investor-relations documents only.",use,"Grounds repeat-rate context and category mix in official disclosures."
+S08,News articles citing consumer behaviour,Manual copy via manual_import.csv only,,,"Public news snippets entered manually.",manual only,"Supplementary context on Indian home-services adoption."
+S10,Competitor app reviews (optional),Manual copy via manual_import.csv (optional),,,"Optional benchmark for adjacent home-service apps.",manual only,"Optional comparison if needed."

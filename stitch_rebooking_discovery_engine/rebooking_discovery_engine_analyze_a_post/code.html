@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebooking Discovery Engine — Analyze a post</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F3F6F7',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#EBF0F2',
+        'outline': '#D5DDE2',
+        'on-surface': '#14213D',
+        'on-surface-muted': '#4A5568',
+        'primary': '#1F5F8B',
+        'primary-hover': '#174A6E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#DCEAF3',
+        'on-primary-tint': '#14213D',
+        'caution': '#B35F00',
+        'on-caution': '#FFFFFF',
+        'caution-tint': '#FBE9D0',
+        'on-caution-tint': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[1024px] max-w-5xl px-page-margin py-8 flex flex-col gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PERSISTENT HEADER -->
+    <header class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">
+            Rebooking Discovery Engine
+          </span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint border border-outline font-label text-label-sm">
+            Target segment: students and early professionals, about 23–27
+          </span>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+          Why do customers book again, or not?
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+          An evidence-backed research notebook reading public feedback on home services in India to understand 90-day repeat booking.
+        </p>
+      </div>
+
+      <!-- Metric Box -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" aria-label="Core metric and guardrails" class="bg-surface border border-outline rounded p-4 flex flex-col gap-3">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty tabular-nums">
+          <span class="font-title text-title-md text-on-surface">Metric:</span> share of customers who complete another booking, in any category, within 90 days of their first completed booking in a month. Repeat customers carry about 84% of net transaction value.
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no discounts or coupons
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no memberships
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no price changes
+          </span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-surface-subtle border border-outline font-label text-label-sm text-on-surface-muted">
+            no change to professional pay or management
+          </span>
+        </div>
+      </section>
+
+      <!-- 7 Pipeline Steps -->
+      <section aria-label="Analysis pipeline" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Collect</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gather public reviews and forum posts</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Clean</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Remove duplicates and non-service noise</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Extract</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tag category, city, and rebook intent</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Themes</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Group recurring reasons by friction type</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Count</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tally mentions with uncertainty ranges</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Challenge</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Check bias and missing quiet users</span>
+        </div>
+        <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Check</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Link every claim to raw quotes</span>
+        </div>
+      </section>
+
+      <!-- Amber Notice Bar -->
+      <div data-component-id="card-filled" data-component-type="card" data-component-variant="filled" role="note" class="bg-caution-tint border border-caution rounded px-4 py-2.5">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-caution-tint">
+          Prototype. Every number and quote is a placeholder.
+        </p>
+      </div>
+
+      <!-- Persistent 6-Tab Bar -->
+      <nav data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" aria-label="Primary research sections" class="w-full">
+        <div role="tablist" aria-label="Research sections" class="flex flex-wrap items-center gap-6 border-b border-outline">
+          <button role="tab" id="tab-ask" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask</span>
+          </button>
+          <button role="tab" id="tab-compare" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Compare groups</span>
+          </button>
+          <button role="tab" id="tab-themes" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Themes and opportunities</span>
+          </button>
+          <button role="tab" id="tab-sources" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sources and bias</span>
+          </button>
+          <button role="tab" id="tab-evidence" aria-selected="false" tabindex="-1" type="button" class="pb-3 border-b-[3px] border-transparent text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Evidence log</span>
+          </button>
+          <button role="tab" id="tab-analyze" aria-selected="true" aria-controls="panel-analyze" tabindex="0" type="button" class="pb-3 border-b-[3px] border-primary text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Analyze a post</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT: ANALYZE A POST -->
+    <main id="panel-analyze" role="tabpanel" aria-labelledby="tab-analyze" class="flex flex-col gap-6">
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+        <!-- Left Card: Paste input -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="post-textarea" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Paste a public review or post
+            </label>
+            <textarea id="post-textarea" rows="6" class="w-full px-3.5 py-2.5 bg-surface border border-outline rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">Shifted to Bangalore for my first job, share a flat with 2 flatmates. Booked UC for deep cleaning, was fine. When the AC broke later I just called the guy our landlord recommended.</textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="analyze-btn" class="inline-flex items-center justify-center px-5 py-2 bg-primary text-on-primary rounded border border-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze</span>
+            </button>
+
+            <button type="button" id="clear-btn" class="inline-flex items-center justify-center px-4 py-2 bg-surface text-on-surface rounded-full border border-outline hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Clear</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Pasted text is not stored.
+          </p>
+
+          <!-- State switcher helper for testing empty & short-input states -->
+          <div class="pt-3 border-t border-outline flex flex-wrap items-center gap-2">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Preview state:</span>
+            <button type="button" data-state="populated" class="state-preview-btn px-2.5 py-1 rounded-sm bg-primary-tint text-on-primary-tint border border-primary font-label text-label-sm">Extracted</button>
+            <button type="button" data-state="short" class="state-preview-btn px-2.5 py-1 rounded-sm bg-surface text-on-surface border border-outline font-label text-label-sm">Short input</button>
+            <button type="button" data-state="empty" class="state-preview-btn px-2.5 py-1 rounded-sm bg-surface text-on-surface border border-outline font-label text-label-sm">Empty</button>
+          </div>
+        </article>
+
+        <!-- Right Card: Extraction -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-6 flex flex-col gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Extraction
+          </h2>
+
+          <!-- Populated Extraction View -->
+          <div id="state-populated" class="flex flex-col gap-4">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface bg-background border border-outline rounded p-4 text-pretty">
+              Shifted to Bangalore for my <mark class="bg-caution-tint text-on-caution-tint px-1 rounded-sm">first job</mark>, share a flat with 2 <mark class="bg-caution-tint text-on-caution-tint px-1 rounded-sm">flatmates</mark>. Booked UC for deep cleaning, was fine. When the AC broke later I just called the guy our <mark class="bg-caution-tint text-on-caution-tint px-1 rounded-sm">landlord</mark> recommended.
+            </p>
+
+            <div class="border border-outline rounded overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <tbody class="divide-y divide-outline">
+                  <tr>
+                    <th scope="row" class="px-4 py-2.5 bg-surface-subtle text-on-surface w-40 align-top"><span data-design-text-token="label-sm" class="font-label text-label-sm">Segment fit</span></th>
+                    <td class="px-4 py-2.5 text-on-surface"><span data-design-text-token="body-sm" class="font-body text-body-sm">Explicit (first job, flatmates, landlord)</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-2.5 bg-surface-subtle text-on-surface w-40 align-top"><span data-design-text-token="label-sm" class="font-label text-label-sm">Category</span></th>
+                    <td class="px-4 py-2.5 text-on-surface"><span data-design-text-token="body-sm" class="font-body text-body-sm">Deep cleaning</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-2.5 bg-surface-subtle text-on-surface w-40 align-top"><span data-design-text-token="label-sm" class="font-label text-label-sm">Turned to</span></th>
+                    <td class="px-4 py-2.5 text-on-surface"><span data-design-text-token="body-sm" class="font-body text-body-sm">Landlord, Local provider</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-2.5 bg-surface-subtle text-on-surface w-40 align-top"><span data-design-text-token="label-sm" class="font-label text-label-sm">Outcome</span></th>
+                    <td class="px-4 py-2.5 text-on-surface"><span data-design-text-token="body-sm" class="font-body text-body-sm">Switched (other need)</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-2.5 bg-surface-subtle text-on-surface w-40 align-top"><span data-design-text-token="label-sm" class="font-label text-label-sm">Matched theme</span></th>
+                    <td class="px-4 py-2.5 text-on-surface"><span data-design-text-token="body-sm" class="font-body text-body-sm">Landlord or building handles it</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-2.5 bg-surface-subtle text-on-surface w-40 align-top"><span data-design-text-token="label-sm" class="font-label text-label-sm">Quote check</span></th>
+                    <td class="px-4 py-2.5 text-on-surface"><span data-design-text-token="body-sm" class="font-body text-body-sm">Found word for word in the source</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-caution-tint border border-caution rounded p-4">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-caution-tint text-pretty">
+                <span class="font-title text-title-md text-on-caution-tint">What this does not tell us.</span> One post cannot show how often this happens, or whether the writer ever booked again within 90 days.
+              </p>
+            </div>
+          </div>
+
+          <!-- Short-input State -->
+          <div id="state-short" class="hidden bg-caution-tint border border-caution rounded p-4">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-caution-tint">
+              Add at least a sentence. Paste a review or post of 20 characters or more.
+            </p>
+          </div>
+
+          <!-- Empty State -->
+          <div id="state-empty" class="hidden bg-background border border-outline rounded p-8 text-center">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Results appear here.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var textarea = document.getElementById("post-textarea");
+      var analyzeBtn = document.getElementById("analyze-btn");
+      var clearBtn = document.getElementById("clear-btn");
+      var statePop = document.getElementById("state-populated");
+      var stateShort = document.getElementById("state-short");
+      var stateEmpty = document.getElementById("state-empty");
+      var previewBtns = document.querySelectorAll(".state-preview-btn");
+
+      function showState(mode) {
+        statePop.classList.toggle("hidden", mode !== "populated");
+        stateShort.classList.toggle("hidden", mode !== "short");
+        stateEmpty.classList.toggle("hidden", mode !== "empty");
+        previewBtns.forEach(function (b) {
+          var active = b.getAttribute("data-state") === mode;
+          b.className = active
+            ? "state-preview-btn px-2.5 py-1 rounded-sm bg-primary-tint text-on-primary-tint border border-primary font-label text-label-sm"
+            : "state-preview-btn px-2.5 py-1 rounded-sm bg-surface text-on-surface border border-outline font-label text-label-sm";
+        });
+      }
+
+      analyzeBtn.addEventListener("click", function () {
+        var val = (textarea.value || "").trim();
+        if (!val) {
+          showState("empty");
+        } else if (val.length < 20) {
+          showState("short");
+        } else {
+          showState("populated");
+        }
+      });
+
+      clearBtn.addEventListener("click", function () {
+        textarea.value = "";
+        showState("empty");
+      });
+
+      previewBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-state");
+          if (mode === "empty") textarea.value = "";
+          if (mode === "short") textarea.value = "Booked AC service.";
+          if (mode === "populated") textarea.value = "Shifted to Bangalore for my first job, share a flat with 2 flatmates. Booked UC for deep cleaning, was fine. When the AC broke later I just called the guy our landlord recommended.";
+          showState(mode);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

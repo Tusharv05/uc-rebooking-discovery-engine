@@ -1,0 +1,198 @@
+[
+  {
+    "theme_id": "coordination_and_slot_friction",
+    "theme_label": "Schedule & Slot Coordination Friction",
+    "score": 180,
+    "n": 189,
+    "per_source_breakdown": {
+      "S02": 94,
+      "S01": 95
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 26,
+    "counter_evidence": [
+      "Only 0 items explicitly state young-pro living context (26 inferred); primary interviews must confirm segment fit."
+    ],
+    "alternative_explanations": [
+      "Natural category need-cycle > 90 days may explain non-return independently of product experience."
+    ],
+    "verdict": "Keep with caveat"
+  },
+  {
+    "theme_id": "quality_and_rebooking_anxiety",
+    "theme_label": "Professional Consistency & Rebook Anxiety",
+    "score": 120,
+    "n": 99,
+    "per_source_breakdown": {
+      "S02": 52,
+      "S01": 47
+    },
+    "explicit_segment_n": 1,
+    "inferred_segment_n": 19,
+    "counter_evidence": [
+      "Only 1 items explicitly state young-pro living context (19 inferred); primary interviews must confirm segment fit."
+    ],
+    "alternative_explanations": [
+      "Natural category need-cycle > 90 days may explain non-return independently of product experience."
+    ],
+    "verdict": "Keep with caveat"
+  },
+  {
+    "theme_id": "post_service_memory_gap",
+    "theme_label": "Post-Service Memory Gap",
+    "score": 100,
+    "n": 209,
+    "per_source_breakdown": {
+      "S02": 81,
+      "S01": 128
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 2,
+    "counter_evidence": [
+      "Only 0 items explicitly state young-pro living context (2 inferred); primary interviews must confirm segment fit."
+    ],
+    "alternative_explanations": [
+      "High 4-5 star share could partly reflect short generic praise reviews where the customer simply did not state a complaint."
+    ],
+    "verdict": "Keep with caveat"
+  },
+  {
+    "theme_id": "post_service_support_and_warranty_friction",
+    "theme_label": "Post-Booking Support & Follow-Up Friction",
+    "score": 60,
+    "n": 102,
+    "per_source_breakdown": {
+      "S02": 51,
+      "S01": 51
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 14,
+    "counter_evidence": [
+      "Only 0 items explicitly state young-pro living context (14 inferred); primary interviews must confirm segment fit.",
+      "Heavily skewed toward 1-2 star complaints (78.4%); may reflect operational failure rather than silent non-return."
+    ],
+    "alternative_explanations": [
+      "Operational supply/training variance rather than a customer-side product gap."
+    ],
+    "verdict": "Downgraded"
+  },
+  {
+    "theme_id": "single_category_mental_model",
+    "theme_label": "Unsure if Urban Company covers other home problems",
+    "score": 25,
+    "n": 54,
+    "per_source_breakdown": {
+      "S02": 13,
+      "S01": 41
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 2,
+    "counter_evidence": [
+      "Only 0 items explicitly state young-pro living context (2 inferred); primary interviews must confirm segment fit."
+    ],
+    "alternative_explanations": [
+      "High 4-5 star share could partly reflect short generic praise reviews where the customer simply did not state a complaint."
+    ],
+    "verdict": "Cut"
+  },
+  {
+    "theme_id": "upfront_scope_and_addon_clarity",
+    "theme_label": "Upfront Scope & Add-On Clarity",
+    "score": 25,
+    "n": 17,
+    "per_source_breakdown": {
+      "S02": 12,
+      "S01": 5
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 5,
+    "counter_evidence": [
+      "Small sample (n=17 < 30); treat as anecdotal until interviews confirm.",
+      "Only 0 items explicitly state young-pro living context (5 inferred); primary interviews must confirm segment fit."
+    ],
+    "alternative_explanations": [
+      "Natural category need-cycle > 90 days may explain non-return independently of product experience."
+    ],
+    "verdict": "Cut"
+  },
+  {
+    "theme_id": "local_trust_and_habit_default",
+    "theme_label": "Local & Househelp Habit Default",
+    "score": 15,
+    "n": 15,
+    "per_source_breakdown": {
+      "S02": 3,
+      "S01": 12
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 1,
+    "counter_evidence": [
+      "Small sample (n=15 < 30); treat as anecdotal until interviews confirm.",
+      "Only 0 items explicitly state young-pro living context (1 inferred); primary interviews must confirm segment fit."
+    ],
+    "alternative_explanations": [
+      "High 4-5 star share could partly reflect short generic praise reviews where the customer simply did not state a complaint."
+    ],
+    "verdict": "Cut"
+  },
+  {
+    "theme_id": "move_in_seasonal_episodic_only",
+    "theme_label": "Episodic Move-In / Seasonal-Only Usage",
+    "score": 15,
+    "n": 1,
+    "per_source_breakdown": {
+      "S02": 1
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 0,
+    "counter_evidence": [
+      "Small sample (n=1 < 30); treat as anecdotal until interviews confirm.",
+      "Appears in only 1 source type; risk of single-platform bias.",
+      "Only 0 items explicitly state young-pro living context (0 inferred); primary interviews must confirm segment fit.",
+      "Heavily skewed toward 1-2 star complaints (100.0%); may reflect operational failure rather than silent non-return."
+    ],
+    "alternative_explanations": [
+      "Operational supply/training variance rather than a customer-side product gap."
+    ],
+    "verdict": "Cut"
+  },
+  {
+    "theme_id": "other",
+    "theme_label": "Other / General Feedback",
+    "score": 4,
+    "n": 188,
+    "per_source_breakdown": {
+      "S02": 96,
+      "S01": 92
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 5,
+    "counter_evidence": [
+      "Only 0 items explicitly state young-pro living context (5 inferred); primary interviews must confirm segment fit.",
+      "Catch-all bucket without a specific customer-side mechanism."
+    ],
+    "alternative_explanations": [
+      "Natural category need-cycle > 90 days may explain non-return independently of product experience."
+    ],
+    "verdict": "Cut"
+  },
+  {
+    "theme_id": "price_discount_out_of_scope",
+    "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+    "score": 0,
+    "n": 54,
+    "per_source_breakdown": {
+      "S02": 45,
+      "S01": 9
+    },
+    "explicit_segment_n": 0,
+    "inferred_segment_n": 27,
+    "counter_evidence": [
+      "Requires price cuts, coupons, memberships, or professional-pay changes, which are prohibited by project constraints."
+    ],
+    "alternative_explanations": [
+      "Reframe only the transparency/clarity portion under 'Upfront Scope & Add-On Clarity'."
+    ],
+    "verdict": "Out of scope"
+  }
+]

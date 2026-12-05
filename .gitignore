@@ -1,0 +1,16 @@
+# Environment & secrets (NEVER commit)
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Large raw PDFs & scratch samples (extracted chunks live in corpus.csv + data/*.json)
+data/pdfs/*.pdf
+extracted_gemini_sample.csv
+run_log.csv

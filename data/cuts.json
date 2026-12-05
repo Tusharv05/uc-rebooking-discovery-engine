@@ -1,0 +1,1232 @@
+{
+  "service_category": [
+    {
+      "group": "other",
+      "n": 663,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 202,
+          "share_pct": 30.5,
+          "ci_low_pct": 27.1,
+          "ci_high_pct": 34.1
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 150,
+          "share_pct": 22.6,
+          "ci_low_pct": 19.6,
+          "ci_high_pct": 26.0
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 129,
+          "share_pct": 19.5,
+          "ci_low_pct": 16.6,
+          "ci_high_pct": 22.6
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 67,
+          "share_pct": 10.1,
+          "ci_low_pct": 8.0,
+          "ci_high_pct": 12.6
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 54,
+          "share_pct": 8.1,
+          "ci_low_pct": 6.3,
+          "ci_high_pct": 10.5
+        }
+      ]
+    },
+    {
+      "group": "deep_cleaning",
+      "n": 79,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "single_category_mental_model",
+          "theme_label": "Unsure if Urban Company covers other home problems",
+          "count": 31,
+          "share_pct": 39.2,
+          "ci_low_pct": 29.2,
+          "ci_high_pct": 50.3
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 19,
+          "share_pct": 24.1,
+          "ci_low_pct": 16.0,
+          "ci_high_pct": 34.5
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 14,
+          "share_pct": 17.7,
+          "ci_low_pct": 10.9,
+          "ci_high_pct": 27.6
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 5,
+          "share_pct": 6.3,
+          "ci_low_pct": 2.7,
+          "ci_high_pct": 14.0
+        },
+        {
+          "theme_id": "upfront_scope_and_addon_clarity",
+          "theme_label": "Upfront Scope & Add-On Clarity",
+          "count": 4,
+          "share_pct": 5.1,
+          "ci_low_pct": 2.0,
+          "ci_high_pct": 12.3
+        }
+      ]
+    },
+    {
+      "group": "multi_category",
+      "n": 63,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 15,
+          "share_pct": 23.8,
+          "ci_low_pct": 15.0,
+          "ci_high_pct": 35.6
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 14,
+          "share_pct": 22.2,
+          "ci_low_pct": 13.7,
+          "ci_high_pct": 33.9
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 12,
+          "share_pct": 19.0,
+          "ci_low_pct": 11.2,
+          "ci_high_pct": 30.4
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 7,
+          "share_pct": 11.1,
+          "ci_low_pct": 5.5,
+          "ci_high_pct": 21.2
+        },
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 5,
+          "share_pct": 7.9,
+          "ci_low_pct": 3.4,
+          "ci_high_pct": 17.3
+        }
+      ]
+    },
+    {
+      "group": "ac_appliance",
+      "n": 52,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 17,
+          "share_pct": 32.7,
+          "ci_low_pct": 21.5,
+          "ci_high_pct": 46.2
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 9,
+          "share_pct": 17.3,
+          "ci_low_pct": 9.4,
+          "ci_high_pct": 29.7
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 9,
+          "share_pct": 17.3,
+          "ci_low_pct": 9.4,
+          "ci_high_pct": 29.7
+        },
+        {
+          "theme_id": "single_category_mental_model",
+          "theme_label": "Unsure if Urban Company covers other home problems",
+          "count": 7,
+          "share_pct": 13.5,
+          "ci_low_pct": 6.7,
+          "ci_high_pct": 25.3
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 5,
+          "share_pct": 9.6,
+          "ci_low_pct": 4.2,
+          "ci_high_pct": 20.6
+        }
+      ]
+    },
+    {
+      "group": "salon_grooming",
+      "n": 35,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 11,
+          "share_pct": 31.4,
+          "ci_low_pct": 18.6,
+          "ci_high_pct": 48.0
+        },
+        {
+          "theme_id": "single_category_mental_model",
+          "theme_label": "Unsure if Urban Company covers other home problems",
+          "count": 9,
+          "share_pct": 25.7,
+          "ci_low_pct": 14.2,
+          "ci_high_pct": 42.1
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 6,
+          "share_pct": 17.1,
+          "ci_low_pct": 8.1,
+          "ci_high_pct": 32.7
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 6,
+          "share_pct": 17.1,
+          "ci_low_pct": 8.1,
+          "ci_high_pct": 32.7
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 2,
+          "share_pct": 5.7,
+          "ci_low_pct": 1.6,
+          "ci_high_pct": 18.6
+        }
+      ]
+    },
+    {
+      "group": "plumbing_electrical",
+      "n": 18,
+      "anecdotal": true,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 4,
+          "share_pct": 22.2,
+          "ci_low_pct": 9.0,
+          "ci_high_pct": 45.2
+        },
+        {
+          "theme_id": "single_category_mental_model",
+          "theme_label": "Unsure if Urban Company covers other home problems",
+          "count": 4,
+          "share_pct": 22.2,
+          "ci_low_pct": 9.0,
+          "ci_high_pct": 45.2
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 4,
+          "share_pct": 22.2,
+          "ci_low_pct": 9.0,
+          "ci_high_pct": 45.2
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 3,
+          "share_pct": 16.7,
+          "ci_low_pct": 5.8,
+          "ci_high_pct": 39.2
+        },
+        {
+          "theme_id": "local_trust_and_habit_default",
+          "theme_label": "Local & Househelp Habit Default",
+          "count": 1,
+          "share_pct": 5.6,
+          "ci_low_pct": 1.0,
+          "ci_high_pct": 25.8
+        }
+      ]
+    },
+    {
+      "group": "painting_carpentry",
+      "n": 14,
+      "anecdotal": true,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 7,
+          "share_pct": 50.0,
+          "ci_low_pct": 26.8,
+          "ci_high_pct": 73.2
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 3,
+          "share_pct": 21.4,
+          "ci_low_pct": 7.6,
+          "ci_high_pct": 47.6
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 2,
+          "share_pct": 14.3,
+          "ci_low_pct": 4.0,
+          "ci_high_pct": 39.9
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 1,
+          "share_pct": 7.1,
+          "ci_low_pct": 1.3,
+          "ci_high_pct": 31.5
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 1,
+          "share_pct": 7.1,
+          "ci_low_pct": 1.3,
+          "ci_high_pct": 31.5
+        }
+      ]
+    },
+    {
+      "group": "pest_control",
+      "n": 4,
+      "anecdotal": true,
+      "hide_pct": true,
+      "themes": [
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 2,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        }
+      ]
+    }
+  ],
+  "city_hint": [
+    {
+      "group": "unknown",
+      "n": 928,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 209,
+          "share_pct": 22.5,
+          "ci_low_pct": 20.0,
+          "ci_high_pct": 25.3
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 189,
+          "share_pct": 20.4,
+          "ci_low_pct": 17.9,
+          "ci_high_pct": 23.1
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 188,
+          "share_pct": 20.3,
+          "ci_low_pct": 17.8,
+          "ci_high_pct": 23.0
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 102,
+          "share_pct": 11.0,
+          "ci_low_pct": 9.1,
+          "ci_high_pct": 13.2
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 99,
+          "share_pct": 10.7,
+          "ci_low_pct": 8.8,
+          "ci_high_pct": 12.8
+        }
+      ]
+    }
+  ],
+  "household_type": [
+    {
+      "group": "unknown",
+      "n": 917,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 209,
+          "share_pct": 22.8,
+          "ci_low_pct": 20.2,
+          "ci_high_pct": 25.6
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 186,
+          "share_pct": 20.3,
+          "ci_low_pct": 17.8,
+          "ci_high_pct": 23.0
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 185,
+          "share_pct": 20.2,
+          "ci_low_pct": 17.7,
+          "ci_high_pct": 22.9
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 101,
+          "share_pct": 11.0,
+          "ci_low_pct": 9.1,
+          "ci_high_pct": 13.2
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 96,
+          "share_pct": 10.5,
+          "ci_low_pct": 8.6,
+          "ci_high_pct": 12.6
+        }
+      ]
+    },
+    {
+      "group": "with_family",
+      "n": 7,
+      "anecdotal": true,
+      "hide_pct": true,
+      "themes": [
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 2,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 2,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 2,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        }
+      ]
+    },
+    {
+      "group": "rented_solo",
+      "n": 2,
+      "anecdotal": true,
+      "hide_pct": true,
+      "themes": [
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "upfront_scope_and_addon_clarity",
+          "theme_label": "Upfront Scope & Add-On Clarity",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        }
+      ]
+    },
+    {
+      "group": "shared_flat",
+      "n": 2,
+      "anecdotal": true,
+      "hide_pct": true,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 2,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        }
+      ]
+    }
+  ],
+  "discovery_channel": [
+    {
+      "group": "unknown",
+      "n": 894,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 206,
+          "share_pct": 23.0,
+          "ci_low_pct": 20.4,
+          "ci_high_pct": 25.9
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 185,
+          "share_pct": 20.7,
+          "ci_low_pct": 18.2,
+          "ci_high_pct": 23.5
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 176,
+          "share_pct": 19.7,
+          "ci_low_pct": 17.2,
+          "ci_high_pct": 22.4
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 99,
+          "share_pct": 11.1,
+          "ci_low_pct": 9.2,
+          "ci_high_pct": 13.3
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 94,
+          "share_pct": 10.5,
+          "ci_low_pct": 8.7,
+          "ci_high_pct": 12.7
+        }
+      ]
+    },
+    {
+      "group": "app_store_search",
+      "n": 15,
+      "anecdotal": true,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 6,
+          "share_pct": 40.0,
+          "ci_low_pct": 19.8,
+          "ci_high_pct": 64.3
+        },
+        {
+          "theme_id": "upfront_scope_and_addon_clarity",
+          "theme_label": "Upfront Scope & Add-On Clarity",
+          "count": 2,
+          "share_pct": 13.3,
+          "ci_low_pct": 3.7,
+          "ci_high_pct": 37.9
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 2,
+          "share_pct": 13.3,
+          "ci_low_pct": 3.7,
+          "ci_high_pct": 37.9
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 2,
+          "share_pct": 13.3,
+          "ci_low_pct": 3.7,
+          "ci_high_pct": 37.9
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 1,
+          "share_pct": 6.7,
+          "ci_low_pct": 1.2,
+          "ci_high_pct": 29.8
+        }
+      ]
+    },
+    {
+      "group": "friend_flatmate_referral",
+      "n": 15,
+      "anecdotal": true,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 6,
+          "share_pct": 40.0,
+          "ci_low_pct": 19.8,
+          "ci_high_pct": 64.3
+        },
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 3,
+          "share_pct": 20.0,
+          "ci_low_pct": 7.0,
+          "ci_high_pct": 45.2
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 3,
+          "share_pct": 20.0,
+          "ci_low_pct": 7.0,
+          "ci_high_pct": 45.2
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 1,
+          "share_pct": 6.7,
+          "ci_low_pct": 1.2,
+          "ci_high_pct": 29.8
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 1,
+          "share_pct": 6.7,
+          "ci_low_pct": 1.2,
+          "ci_high_pct": 29.8
+        }
+      ]
+    },
+    {
+      "group": "repeat_habit",
+      "n": 3,
+      "anecdotal": true,
+      "hide_pct": true,
+      "themes": [
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        }
+      ]
+    },
+    {
+      "group": "social_ad",
+      "n": 1,
+      "anecdotal": true,
+      "hide_pct": true,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 1,
+          "share_pct": null,
+          "ci_low_pct": null,
+          "ci_high_pct": null
+        }
+      ]
+    }
+  ],
+  "star_band": [
+    {
+      "group": "4-5",
+      "n": 394,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 205,
+          "share_pct": 52.0,
+          "ci_low_pct": 47.1,
+          "ci_high_pct": 56.9
+        },
+        {
+          "theme_id": "single_category_mental_model",
+          "theme_label": "Unsure if Urban Company covers other home problems",
+          "count": 53,
+          "share_pct": 13.5,
+          "ci_low_pct": 10.4,
+          "ci_high_pct": 17.2
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 50,
+          "share_pct": 12.7,
+          "ci_low_pct": 9.8,
+          "ci_high_pct": 16.3
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 35,
+          "share_pct": 8.9,
+          "ci_low_pct": 6.5,
+          "ci_high_pct": 12.1
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 17,
+          "share_pct": 4.3,
+          "ci_low_pct": 2.7,
+          "ci_high_pct": 6.8
+        }
+      ]
+    },
+    {
+      "group": "1-2",
+      "n": 381,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 118,
+          "share_pct": 31.0,
+          "ci_low_pct": 26.5,
+          "ci_high_pct": 35.8
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 113,
+          "share_pct": 29.7,
+          "ci_low_pct": 25.3,
+          "ci_high_pct": 34.4
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 80,
+          "share_pct": 21.0,
+          "ci_low_pct": 17.2,
+          "ci_high_pct": 25.4
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 35,
+          "share_pct": 9.2,
+          "ci_low_pct": 6.7,
+          "ci_high_pct": 12.5
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 22,
+          "share_pct": 5.8,
+          "ci_low_pct": 3.8,
+          "ci_high_pct": 8.6
+        }
+      ]
+    },
+    {
+      "group": "3",
+      "n": 153,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 58,
+          "share_pct": 37.9,
+          "ci_low_pct": 30.6,
+          "ci_high_pct": 45.8
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 36,
+          "share_pct": 23.5,
+          "ci_low_pct": 17.5,
+          "ci_high_pct": 30.8
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 19,
+          "share_pct": 12.4,
+          "ci_low_pct": 8.1,
+          "ci_high_pct": 18.6
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 17,
+          "share_pct": 11.1,
+          "ci_low_pct": 7.1,
+          "ci_high_pct": 17.1
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 14,
+          "share_pct": 9.2,
+          "ci_low_pct": 5.5,
+          "ci_high_pct": 14.8
+        }
+      ]
+    }
+  ],
+  "source_id": [
+    {
+      "group": "S01",
+      "n": 480,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 128,
+          "share_pct": 26.7,
+          "ci_low_pct": 22.9,
+          "ci_high_pct": 30.8
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 95,
+          "share_pct": 19.8,
+          "ci_low_pct": 16.5,
+          "ci_high_pct": 23.6
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 92,
+          "share_pct": 19.2,
+          "ci_low_pct": 15.9,
+          "ci_high_pct": 22.9
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 51,
+          "share_pct": 10.6,
+          "ci_low_pct": 8.2,
+          "ci_high_pct": 13.7
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 47,
+          "share_pct": 9.8,
+          "ci_low_pct": 7.4,
+          "ci_high_pct": 12.8
+        }
+      ]
+    },
+    {
+      "group": "S02",
+      "n": 448,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 96,
+          "share_pct": 21.4,
+          "ci_low_pct": 17.9,
+          "ci_high_pct": 25.5
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 94,
+          "share_pct": 21.0,
+          "ci_low_pct": 17.5,
+          "ci_high_pct": 25.0
+        },
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 81,
+          "share_pct": 18.1,
+          "ci_low_pct": 14.8,
+          "ci_high_pct": 21.9
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 52,
+          "share_pct": 11.6,
+          "ci_low_pct": 9.0,
+          "ci_high_pct": 14.9
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 51,
+          "share_pct": 11.4,
+          "ci_low_pct": 8.8,
+          "ci_high_pct": 14.7
+        }
+      ]
+    }
+  ],
+  "outcome": [
+    {
+      "group": "churned_bad_experience",
+      "n": 406,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 125,
+          "share_pct": 30.8,
+          "ci_low_pct": 26.5,
+          "ci_high_pct": 35.4
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 115,
+          "share_pct": 28.3,
+          "ci_low_pct": 24.2,
+          "ci_high_pct": 32.9
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 85,
+          "share_pct": 20.9,
+          "ci_low_pct": 17.3,
+          "ci_high_pct": 25.2
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 42,
+          "share_pct": 10.3,
+          "ci_low_pct": 7.7,
+          "ci_high_pct": 13.7
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 29,
+          "share_pct": 7.1,
+          "ci_low_pct": 5.0,
+          "ci_high_pct": 10.1
+        }
+      ]
+    },
+    {
+      "group": "did_not_return",
+      "n": 352,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 201,
+          "share_pct": 57.1,
+          "ci_low_pct": 51.9,
+          "ci_high_pct": 62.2
+        },
+        {
+          "theme_id": "single_category_mental_model",
+          "theme_label": "Unsure if Urban Company covers other home problems",
+          "count": 52,
+          "share_pct": 14.8,
+          "ci_low_pct": 11.4,
+          "ci_high_pct": 18.9
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 41,
+          "share_pct": 11.6,
+          "ci_low_pct": 8.7,
+          "ci_high_pct": 15.4
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 38,
+          "share_pct": 10.8,
+          "ci_low_pct": 8.0,
+          "ci_high_pct": 14.5
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 8,
+          "share_pct": 2.3,
+          "ci_low_pct": 1.2,
+          "ci_high_pct": 4.4
+        }
+      ]
+    },
+    {
+      "group": "unknown",
+      "n": 116,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 61,
+          "share_pct": 52.6,
+          "ci_low_pct": 43.6,
+          "ci_high_pct": 61.4
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 20,
+          "share_pct": 17.2,
+          "ci_low_pct": 11.4,
+          "ci_high_pct": 25.1
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 11,
+          "share_pct": 9.5,
+          "ci_low_pct": 5.4,
+          "ci_high_pct": 16.2
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 9,
+          "share_pct": 7.8,
+          "ci_low_pct": 4.1,
+          "ci_high_pct": 14.1
+        },
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 8,
+          "share_pct": 6.9,
+          "ci_low_pct": 3.5,
+          "ci_high_pct": 13.0
+        }
+      ]
+    },
+    {
+      "group": "went_local",
+      "n": 32,
+      "anecdotal": false,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "local_trust_and_habit_default",
+          "theme_label": "Local & Househelp Habit Default",
+          "count": 14,
+          "share_pct": 43.8,
+          "ci_low_pct": 28.2,
+          "ci_high_pct": 60.7
+        },
+        {
+          "theme_id": "coordination_and_slot_friction",
+          "theme_label": "Schedule & Slot Coordination Friction",
+          "count": 6,
+          "share_pct": 18.8,
+          "ci_low_pct": 8.9,
+          "ci_high_pct": 35.3
+        },
+        {
+          "theme_id": "price_discount_out_of_scope",
+          "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
+          "count": 5,
+          "share_pct": 15.6,
+          "ci_low_pct": 6.9,
+          "ci_high_pct": 31.8
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 3,
+          "share_pct": 9.4,
+          "ci_low_pct": 3.2,
+          "ci_high_pct": 24.2
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 2,
+          "share_pct": 6.2,
+          "ci_low_pct": 1.7,
+          "ci_high_pct": 20.1
+        }
+      ]
+    },
+    {
+      "group": "returned",
+      "n": 22,
+      "anecdotal": true,
+      "hide_pct": false,
+      "themes": [
+        {
+          "theme_id": "quality_and_rebooking_anxiety",
+          "theme_label": "Professional Consistency & Rebook Anxiety",
+          "count": 7,
+          "share_pct": 31.8,
+          "ci_low_pct": 16.4,
+          "ci_high_pct": 52.7
+        },
+        {
+          "theme_id": "other",
+          "theme_label": "Other / General Feedback",
+          "count": 7,
+          "share_pct": 31.8,
+          "ci_low_pct": 16.4,
+          "ci_high_pct": 52.7
+        },
+        {
+          "theme_id": "post_service_memory_gap",
+          "theme_label": "Post-Service Memory Gap",
+          "count": 5,
+          "share_pct": 22.7,
+          "ci_low_pct": 10.1,
+          "ci_high_pct": 43.4
+        },
+        {
+          "theme_id": "post_service_support_and_warranty_friction",
+          "theme_label": "Post-Booking Support & Follow-Up Friction",
+          "count": 1,
+          "share_pct": 4.5,
+          "ci_low_pct": 0.8,
+          "ci_high_pct": 21.8
+        },
+        {
+          "theme_id": "single_category_mental_model",
+          "theme_label": "Unsure if Urban Company covers other home problems",
+          "count": 1,
+          "share_pct": 4.5,
+          "ci_low_pct": 0.8,
+          "ci_high_pct": 21.8
+        }
+      ]
+    }
+  ]
+}
