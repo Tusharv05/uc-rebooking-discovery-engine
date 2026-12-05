@@ -13,8 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, PlainTextResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from collector.dedupe import load_corpus
@@ -57,9 +56,6 @@ SEGMENT_CUE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 app = FastAPI(title="Rebooking Discovery Engine v2")
 
-if DATA_DIR.exists():
-    app.mount("/data", StaticFiles(directory=str(DATA_DIR)), name="data")
-
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=500)
@@ -74,12 +70,25 @@ def _load_runtime_insights():
     return load_extractions(ROOT / "extracted_insights.csv")
 
 
+@app.get("/api/health")
+def health() -> dict[str, Any]:
+    return {
+        "status": "ok",
+        "frontend_exists": (FRONTEND_DIR / "index.html").exists(),
+        "corpus_exists": (ROOT / "corpus.csv").exists(),
+        "insights_exists": (ROOT / "extracted_insights.csv").exists(),
+    }
+
+
 @app.get("/")
-def serve_index() -> FileResponse:
+def serve_index() -> HTMLResponse:
     index_file = FRONTEND_DIR / "index.html"
     if not index_file.exists():
         raise HTTPException(status_code=404, detail="frontend/index.html not found")
-    return FileResponse(index_file, headers={"Cache-Control": "no-store"})
+    return HTMLResponse(
+        content=index_file.read_text(encoding="utf-8"),
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @app.get("/api/bootstrap")

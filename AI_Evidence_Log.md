@@ -1,6 +1,6 @@
 # AI Evidence Log — Rebooking Discovery Engine v2
 
-Generated: `2026-12-05T13:34:06+00:00`  
+Generated: `2026-12-05T13:40:15+00:00`  
 Target Segment: **Students & Early Professionals (23–27, bachelors, PG / hostel / shared flat / rented flat)**  
 Constraint: **Customer-side only (no discounts, coupons, memberships, price changes, or partner-pay changes)**
 
