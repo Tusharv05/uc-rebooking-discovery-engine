@@ -3,7 +3,7 @@
     "theme_id": "coordination_and_slot_friction",
     "theme_label": "Schedule & Slot Coordination Friction",
     "score": 180,
-    "n": 189,
+    "n": 169,
     "per_source_breakdown": {
       "S02": 94,
       "S01": 95
@@ -22,7 +22,7 @@
     "theme_id": "quality_and_rebooking_anxiety",
     "theme_label": "Professional Consistency & Rebook Anxiety",
     "score": 120,
-    "n": 99,
+    "n": 93,
     "per_source_breakdown": {
       "S02": 52,
       "S01": 47
@@ -41,7 +41,7 @@
     "theme_id": "post_service_memory_gap",
     "theme_label": "Post-Service Memory Gap",
     "score": 100,
-    "n": 209,
+    "n": 198,
     "per_source_breakdown": {
       "S02": 81,
       "S01": 128
@@ -59,8 +59,8 @@
   {
     "theme_id": "post_service_support_and_warranty_friction",
     "theme_label": "Post-Booking Support & Follow-Up Friction",
-    "score": 60,
-    "n": 102,
+    "score": 90,
+    "n": 95,
     "per_source_breakdown": {
       "S02": 51,
       "S01": 51
@@ -69,7 +69,7 @@
     "inferred_segment_n": 14,
     "counter_evidence": [
       "Only 0 items explicitly state young-pro living context (14 inferred); primary interviews must confirm segment fit.",
-      "Heavily skewed toward 1-2 star complaints (78.4%); may reflect operational failure rather than silent non-return."
+      "Heavily skewed toward 1-2 star complaints (76.8%); may reflect operational failure rather than silent non-return."
     ],
     "alternative_explanations": [
       "Operational supply/training variance rather than a customer-side product gap."
@@ -80,7 +80,7 @@
     "theme_id": "single_category_mental_model",
     "theme_label": "Unsure if Urban Company covers other home problems",
     "score": 25,
-    "n": 54,
+    "n": 52,
     "per_source_breakdown": {
       "S02": 13,
       "S01": 41
@@ -119,7 +119,7 @@
     "theme_id": "local_trust_and_habit_default",
     "theme_label": "Local & Househelp Habit Default",
     "score": 15,
-    "n": 15,
+    "n": 12,
     "per_source_breakdown": {
       "S02": 3,
       "S01": 12
@@ -127,7 +127,7 @@
     "explicit_segment_n": 0,
     "inferred_segment_n": 1,
     "counter_evidence": [
-      "Small sample (n=15 < 30); treat as anecdotal until interviews confirm.",
+      "Small sample (n=12 < 30); treat as anecdotal until interviews confirm.",
       "Only 0 items explicitly state young-pro living context (1 inferred); primary interviews must confirm segment fit."
     ],
     "alternative_explanations": [
@@ -160,7 +160,7 @@
     "theme_id": "other",
     "theme_label": "Other / General Feedback",
     "score": 4,
-    "n": 188,
+    "n": 178,
     "per_source_breakdown": {
       "S02": 96,
       "S01": 92
@@ -180,7 +180,7 @@
     "theme_id": "price_discount_out_of_scope",
     "theme_label": "Price / Discount / Fee Complaints (Out of Scope)",
     "score": 0,
-    "n": 54,
+    "n": 52,
     "per_source_breakdown": {
       "S02": 45,
       "S01": 9

@@ -400,9 +400,9 @@
 
       document.getElementById('hero-trust-strip').innerHTML = `
         <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5">
-          <div class="font-body text-xs text-zinc-400">App Store &amp; Play Store reviews</div>
-          <div class="font-display text-xl font-bold text-white tabular-nums mt-0.5">${(appleCnt + playCnt).toLocaleString()}</div>
-          <div class="font-body text-xs text-zinc-400 mt-0.5 tabular-nums">${appleCnt} Apple · ${playCnt} Google Play</div>
+          <div class="font-body text-xs text-zinc-400">Core-category reviews analysed</div>
+          <div class="font-display text-xl font-bold text-white tabular-nums mt-0.5">${s.consumer_items.toLocaleString()}</div>
+          <div class="font-body text-xs text-zinc-400 mt-0.5 tabular-nums">${s.instahelp_excluded_count || 0} InstaHelp reviews excluded</div>
         </div>
         <div class="bg-uc-dark-card border border-uc-dark-border rounded p-3.5">
           <div class="font-body text-xs text-zinc-400">Shareholder letters &amp; transcripts</div>
@@ -535,7 +535,7 @@
         </table>`;
 
       document.getElementById('sources-footnote').textContent =
-        `${excludedCount} other potential sources (Trustpilot, MouthShut, social media, YouTube, and logged-in Urban Company pages) were intentionally excluded or kept manual-only to respect platform terms and privacy.`;
+        `${s.instahelp_excluded_count || 0} quick-service housekeeping (InstaHelp) reviews were automatically excluded from consumer analysis per the core-category 90-day repeat metric. ${excludedCount} other potential sources (Trustpilot, MouthShut, social media, YouTube, and logged-in Urban Company pages) were intentionally excluded or kept manual-only.`;
 
       const bands = s.star_bands || {};
       const rated = (bands['1-2'] || 0) + (bands['3'] || 0) + (bands['4-5'] || 0);

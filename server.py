@@ -22,6 +22,7 @@ from discovery.analytics import (
     NEED_CYCLE_TABLE,
     compute_cuts,
     compute_opportunity_matrix,
+    filter_core_consumer,
     summarize_bias_and_signals,
 )
 from discovery.ask import CANONICAL_QUESTIONS, answer_question
@@ -96,6 +97,8 @@ def get_bootstrap() -> dict[str, Any]:
     """Return all precomputed v2 discovery data in one payload for instant tab switching."""
     corpus = load_corpus(ROOT / "corpus.csv")
     insights = _load_runtime_insights()
+    corpus_text_by_id = {c.id: c.text for c in corpus}
+    core_consumer, _ = filter_core_consumer(insights, corpus_text_by_id)
 
     if not (DATA_DIR / "sources.json").exists() and corpus and insights:
         try:
@@ -109,11 +112,11 @@ def get_bootstrap() -> dict[str, Any]:
         except OSError:
             pass
 
-    skeptic_rows = run_skeptic_pass(insights)
+    skeptic_rows = run_skeptic_pass(core_consumer)
     verdict_map = {r["theme_id"]: r["verdict"] for r in skeptic_rows}
-    opportunities = compute_opportunity_matrix(insights, skeptic_verdicts=verdict_map)
-    cuts = compute_cuts(insights)
-    summary = summarize_bias_and_signals(insights)
+    opportunities = compute_opportunity_matrix(insights, skeptic_verdicts=verdict_map, corpus_text_by_id=corpus_text_by_id)
+    cuts = compute_cuts(insights, corpus_text_by_id=corpus_text_by_id)
+    summary = summarize_bias_and_signals(insights, corpus_text_by_id=corpus_text_by_id)
     golden_eval = evaluate_golden_set(ROOT / "golden_set.csv")
 
     sources_list: list[dict[str, Any]] = []
@@ -121,10 +124,10 @@ def get_bootstrap() -> dict[str, Any]:
     if sources_path.exists():
         sources_list = json.loads(sources_path.read_text(encoding="utf-8")).get("sources", [])
 
-    # Build clickable verbatim quotes per theme (up to 8 verified quotes per theme)
+    # Build clickable verbatim quotes per theme (core categories only; InstaHelp excluded)
     theme_quotes: dict[str, list[dict[str, str]]] = {}
-    for item in insights:
-        if item.service_category == "investor_context" or not item.quote_verified or not item.evidence_quote:
+    for item in core_consumer:
+        if not item.quote_verified or not item.evidence_quote:
             continue
         bucket = theme_quotes.setdefault(item.opportunity_theme, [])
         if len(bucket) < 8:
@@ -138,8 +141,11 @@ def get_bootstrap() -> dict[str, Any]:
                 }
             )
 
-    # Precompute verified answers to all 8 discovery questions from the brief
-    all_8_answers = [asdict(answer_question(label, insights)) for _qid, label in CANONICAL_QUESTIONS]
+    # Precompute verified answers to all 8 discovery questions from the brief (core categories only)
+    all_8_answers = [
+        asdict(answer_question(label, insights, corpus_text_by_id=corpus_text_by_id))
+        for _qid, label in CANONICAL_QUESTIONS
+    ]
 
     # Latest review date in corpus for "last run date" display
     dates = sorted({c.date for c in corpus if c.date})
@@ -165,9 +171,11 @@ def get_bootstrap() -> dict[str, Any]:
 
 @app.post("/api/ask")
 def post_ask(req: AskRequest) -> dict[str, Any]:
-    """Deterministic Ask endpoint: all counts, Wilson 95% CIs, and verified quotes computed in code."""
+    """Deterministic Ask endpoint: all counts, Wilson 95% CIs, and verified quotes computed in code (InstaHelp excluded)."""
+    corpus = load_corpus(ROOT / "corpus.csv")
     insights = _load_runtime_insights()
-    ans = answer_question(req.question, insights)
+    corpus_text_by_id = {c.id: c.text for c in corpus}
+    ans = answer_question(req.question, insights, corpus_text_by_id=corpus_text_by_id)
     return asdict(ans)
 
 

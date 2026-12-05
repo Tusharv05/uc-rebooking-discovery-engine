@@ -71,12 +71,13 @@ def export_static_data_bundle(
     out = Path(out_dir)
     corpus = load_corpus(corpus_path)
     insights = load_extractions(insights_path)
+    corpus_text_by_id = {c.id: c.text for c in corpus}
 
     skeptic_rows = run_skeptic_pass(insights)
     verdict_map = {r["theme_id"]: r["verdict"] for r in skeptic_rows}
-    opportunities = compute_opportunity_matrix(insights, skeptic_verdicts=verdict_map)
-    cuts = compute_cuts(insights)
-    summary = summarize_bias_and_signals(insights)
+    opportunities = compute_opportunity_matrix(insights, skeptic_verdicts=verdict_map, corpus_text_by_id=corpus_text_by_id)
+    cuts = compute_cuts(insights, corpus_text_by_id=corpus_text_by_id)
+    summary = summarize_bias_and_signals(insights, corpus_text_by_id=corpus_text_by_id)
     golden_eval = evaluate_golden_set(golden_set_path)
 
     # 1. items.json

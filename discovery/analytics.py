@@ -10,7 +10,7 @@ from typing import Any, Sequence
 
 from collector.apple import star_band_for_rating
 from collector.models import CorpusItem
-from discovery.schema import THEME_DEFINITIONS, THEME_LABELS, ExtractedInsight
+from discovery.schema import THEME_DEFINITIONS, THEME_LABELS, ExtractedInsight, is_instahelp_text
 
 # PRD 4.3 rubric constants:
 # Addressable: 5 = fully through info/timing/reminders/planning/clarity; 3 = partly; 0 = price/discount/membership/pro-side (Out of scope)
@@ -165,13 +165,32 @@ class OpportunityRow:
         return asdict(self)
 
 
+def filter_core_consumer(
+    insights: Sequence[ExtractedInsight],
+    corpus_text_by_id: dict[str, str] | None = None,
+) -> tuple[list[ExtractedInsight], int]:
+    """Return (core_consumer_insights, instahelp_excluded_count), excluding S07 and InstaHelp."""
+    core: list[ExtractedInsight] = []
+    instahelp_excluded = 0
+    for item in insights:
+        if item.service_category == "investor_context":
+            continue
+        full_text = (corpus_text_by_id or {}).get(item.item_id, "")
+        if is_instahelp_text(full_text) or is_instahelp_text(item.evidence_quote):
+            instahelp_excluded += 1
+            continue
+        core.append(item)
+    return core, instahelp_excluded
+
+
 def compute_opportunity_matrix(
     insights: Sequence[ExtractedInsight],
     *,
     skeptic_verdicts: dict[str, str] | None = None,
+    corpus_text_by_id: dict[str, str] | None = None,
 ) -> list[OpportunityRow]:
     """Compute PRD 4.3 Opportunity Table: Score = prevalence × link × addressable × reach (each 1-5, 0 if out of scope)."""
-    consumer = [i for i in insights if i.service_category != "investor_context"]
+    consumer, _ = filter_core_consumer(insights, corpus_text_by_id)
     total = len(consumer)
     if total == 0:
         return []
@@ -249,9 +268,12 @@ def compute_opportunity_matrix(
     return rows
 
 
-def compute_cuts(insights: Sequence[ExtractedInsight]) -> dict[str, list[dict[str, Any]]]:
+def compute_cuts(
+    insights: Sequence[ExtractedInsight],
+    corpus_text_by_id: dict[str, str] | None = None,
+) -> dict[str, list[dict[str, Any]]]:
     """Precompute theme shares across PRD 4.2 dimensions with n, Wilson CI, and Anecdotal flags."""
-    consumer = [i for i in insights if i.service_category != "investor_context"]
+    consumer, _ = filter_core_consumer(insights, corpus_text_by_id)
 
     def _group_val(item: ExtractedInsight, dim: str) -> str:
         if dim == "star_band":
@@ -306,9 +328,12 @@ def compute_cuts(insights: Sequence[ExtractedInsight]) -> dict[str, list[dict[st
     return cuts
 
 
-def summarize_bias_and_signals(insights: Sequence[ExtractedInsight]) -> dict[str, Any]:
+def summarize_bias_and_signals(
+    insights: Sequence[ExtractedInsight],
+    corpus_text_by_id: dict[str, str] | None = None,
+) -> dict[str, Any]:
     """Compute high-level consumer summary metrics for the dashboard & Evidence Log."""
-    consumer = [i for i in insights if i.service_category != "investor_context"]
+    consumer, instahelp_excluded = filter_core_consumer(insights, corpus_text_by_id)
     investor = [i for i in insights if i.service_category == "investor_context"]
 
     bands = Counter(
@@ -325,9 +350,10 @@ def summarize_bias_and_signals(insights: Sequence[ExtractedInsight]) -> dict[str
     quote_match_rate = round(verified_count / len(insights) * 100.0, 1) if insights else 0.0
 
     return {
-        "total_items": len(insights),
+        "total_items": len(consumer) + len(investor),
         "consumer_items": len(consumer),
         "investor_chunks": len(investor),
+        "instahelp_excluded_count": instahelp_excluded,
         "star_bands": dict(bands),
         "outcomes": dict(outcomes),
         "who_turned_to": dict(who_counts),

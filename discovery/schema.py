@@ -156,6 +156,12 @@ EXTRACTION_COLUMNS: tuple[str, ...] = (
 )
 
 _WS_RE = re.compile(r"\s+")
+INSTAHELP_RE = re.compile(r"\binsta\s*(?:help|maid)\b", re.I)
+
+
+def is_instahelp_text(text: str) -> bool:
+    """Return True if text refers to InstaHelp (quick-service housekeeping, excluded from metric)."""
+    return bool(INSTAHELP_RE.search(text or ""))
 
 
 def coerce_enum(value: Any, allowed: tuple[str, ...], default: str) -> str:

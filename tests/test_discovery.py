@@ -155,6 +155,11 @@ def test_ask_engine_thin_data_rules_and_number_check() -> None:
     assert combo.intent_id == "combined"
     assert len(combo.sub_answers) == 2
 
+    # InstaHelp questions must be explicitly excluded per metric scope
+    ih = answer_question("What do reviews say about InstaHelp?", insights)
+    assert ih.intent_id == "unmapped"
+    assert "InstaHelp" in ih.headline
+
 
 def test_golden_set_6_fields_and_static_json_bundle(tmp_path: Path) -> None:
     corpus = _sample_corpus()

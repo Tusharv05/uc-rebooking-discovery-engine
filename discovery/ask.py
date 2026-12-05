@@ -10,8 +10,8 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Sequence
 
 from collector.apple import star_band_for_rating
-from discovery.analytics import wilson_ci
-from discovery.schema import THEME_LABELS, ExtractedInsight
+from discovery.analytics import filter_core_consumer, wilson_ci
+from discovery.schema import THEME_LABELS, ExtractedInsight, is_instahelp_text
 
 CANONICAL_QUESTIONS: tuple[tuple[str, str], ...] = (
     ("q1_post_booking", "1. What do customers expect once a booking is complete?"),
@@ -81,8 +81,6 @@ _TOPIC_SEARCH_TERMS: tuple[str, ...] = (
     "delay",
     "late",
     "slot",
-    "instahelp",
-    "insta help",
     "upsell",
     "overcharg",
     "spare part",
@@ -317,6 +315,23 @@ def _answer_single(
     consumer: Sequence[ExtractedInsight],
 ) -> AskAnswer:
     """Compute a verified answer card for a single question (canonical or custom review query)."""
+    if is_instahelp_text(question):
+        return AskAnswer(
+            intent_id="unmapped",
+            question=question,
+            headline="Excluded by metric scope — quick-service housekeeping (InstaHelp) is excluded from this discovery engine.",
+            n=0,
+            ci_low_pct=None,
+            ci_high_pct=None,
+            source_count=0,
+            confidence_label="Excluded (InstaHelp)",
+            anecdotal=True,
+            hide_pct=True,
+            bars=[],
+            quotes=[],
+            caveat="Per the 90-day repeat metric definition, only core-category bookings are analysed. InstaHelp reviews are automatically filtered out.",
+        )
+
     intent = route_question(question)
 
     if intent is None:
@@ -501,9 +516,10 @@ def _answer_single(
 def answer_question(
     question: str,
     insights: Sequence[ExtractedInsight],
+    corpus_text_by_id: dict[str, str] | None = None,
 ) -> AskAnswer:
-    """Deterministically answer a single review question OR a combination of 2 questions."""
-    consumer = [i for i in insights if i.service_category != "investor_context"]
+    """Deterministically answer a single review question OR a combination of 2 questions (excluding InstaHelp)."""
+    consumer, _ = filter_core_consumer(insights, corpus_text_by_id)
     parts = split_combined_questions(question)
 
     if len(parts) <= 1:
