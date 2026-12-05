@@ -2,8 +2,8 @@
   {
     "theme_id": "coordination_and_slot_friction",
     "theme_label": "Schedule & Slot Coordination Friction",
-    "score": 180,
-    "n": 169,
+    "score": 144,
+    "n": 163,
     "per_source_breakdown": {
       "S02": 94,
       "S01": 95
@@ -160,7 +160,7 @@
     "theme_id": "other",
     "theme_label": "Other / General Feedback",
     "score": 4,
-    "n": 178,
+    "n": 177,
     "per_source_breakdown": {
       "S02": 96,
       "S01": 92

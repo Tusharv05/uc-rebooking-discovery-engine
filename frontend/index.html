@@ -169,11 +169,16 @@
           <div class="p-6 text-center font-body text-body-sm text-on-surface-muted">Loading opportunities…</div>
         </div>
 
-        <!-- Inline Verbatim Quotes Drawer (updates when any theme row is clicked) -->
-        <div id="theme-quotes-drawer" class="bg-background border border-outline rounded-lg p-5 flex flex-col gap-3">
+        <!-- Inline Verbatim Quotes Drawer (hidden until a theme row is clicked) -->
+        <div id="theme-quotes-drawer" style="display: none;" class="bg-background border border-outline rounded-lg p-5 flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 id="drawer-title" class="font-headline text-headline-md text-on-surface">Raw quotes behind this claim</h3>
-            <span id="drawer-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums"></span>
+            <div>
+              <h3 id="drawer-title" class="font-headline text-headline-md text-on-surface">Raw quotes behind this claim</h3>
+              <span id="drawer-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums"></span>
+            </div>
+            <button type="button" id="close-drawer-btn" class="px-3 py-1 rounded-sm bg-surface border border-outline hover:bg-surface-subtle font-label text-xs text-on-surface">
+              Close
+            </button>
           </div>
           <div id="drawer-quotes" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
@@ -425,8 +430,10 @@
     function selectTheme(themeId) {
       SELECTED_THEME_ID = themeId;
       const opps = BOOTSTRAP.opportunities || [];
-      const row = opps.find(o => o.theme_id === themeId) || opps[0];
+      const row = opps.find(o => o.theme_id === themeId);
       if (!row) return;
+
+      document.getElementById('theme-quotes-drawer').style.display = 'flex';
 
       document.querySelectorAll('.opp-row').forEach(tr => {
         const active = tr.dataset.theme === row.theme_id;
@@ -504,7 +511,6 @@
       wrap.querySelectorAll('.opp-row').forEach(tr => {
         tr.addEventListener('click', () => selectTheme(tr.dataset.theme));
       });
-      selectTheme(opps[0].theme_id);
     }
 
     // ---- Collapsible Sources, Bias & Compare ----
@@ -806,6 +812,12 @@
       renderEightQuestions();
 
       document.getElementById('compare-by').addEventListener('change', e => renderCompare(e.target.value));
+      document.getElementById('close-drawer-btn').addEventListener('click', () => {
+        document.getElementById('theme-quotes-drawer').style.display = 'none';
+        document.querySelectorAll('.opp-row').forEach(tr => {
+          tr.className = 'opp-row cursor-pointer hover:bg-surface-subtle/70 transition-colors';
+        });
+      });
       document.getElementById('analyze-btn').addEventListener('click', runAnalyze);
       document.getElementById('clear-btn').addEventListener('click', () => {
         document.getElementById('post-textarea').value = '';

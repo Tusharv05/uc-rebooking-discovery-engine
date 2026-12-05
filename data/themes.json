@@ -3,10 +3,10 @@
     "id": "coordination_and_slot_friction",
     "name": "Schedule & Slot Coordination Friction",
     "definition": "Busy office/WFH schedules clash with slot scarcity, reschedules, late arrivals, or flatmate/landlord coordination.",
-    "share_pct": 19.2,
-    "ci_low_pct": 16.7,
-    "ci_high_pct": 22.0,
-    "n": 165,
+    "share_pct": 18.5,
+    "ci_low_pct": 16.0,
+    "ci_high_pct": 21.2,
+    "n": 157,
     "representative_item_ids": [
       "c37625a1f69570ba",
       "1d3c45bf7a464208",
@@ -17,12 +17,29 @@
     "cluster_origin": "codebook_v2"
   },
   {
+    "id": "quality_and_rebooking_anxiety",
+    "name": "Professional Consistency & Rebook Anxiety",
+    "definition": "Inconsistent execution or inability to rebook the same trusted technician makes repeat booking feel risky.",
+    "share_pct": 10.6,
+    "ci_low_pct": 8.7,
+    "ci_high_pct": 12.9,
+    "n": 90,
+    "representative_item_ids": [
+      "14e8c79787eafa89",
+      "f39bafe1b10f4a93",
+      "58d5d5482ce40433",
+      "e594fc7eaabf04c9",
+      "312c91ecd33288b4"
+    ],
+    "cluster_origin": "codebook_v2"
+  },
+  {
     "id": "post_service_memory_gap",
     "name": "Post-Service Memory Gap",
     "definition": "Customer completes a booking happily and moves on with their week with no cue or timeline for the next home need.",
-    "share_pct": 23.1,
-    "ci_low_pct": 20.4,
-    "ci_high_pct": 26.0,
+    "share_pct": 23.3,
+    "ci_low_pct": 20.6,
+    "ci_high_pct": 26.3,
     "n": 198,
     "representative_item_ids": [
       "a8ac8f0ad1f4e195",
@@ -37,9 +54,9 @@
     "id": "post_service_support_and_warranty_friction",
     "name": "Post-Booking Support & Follow-Up Friction",
     "definition": "Difficulty resolving post-service issues or follow-ups erodes trust for future bookings.",
-    "share_pct": 11.1,
-    "ci_low_pct": 9.1,
-    "ci_high_pct": 13.3,
+    "share_pct": 11.2,
+    "ci_low_pct": 9.2,
+    "ci_high_pct": 13.5,
     "n": 95,
     "representative_item_ids": [
       "b3bc8883af2f6139",
@@ -47,23 +64,6 @@
       "16bf67dc23129d4c",
       "ddce6a1e6c5f5468",
       "996db29df2e86c9f"
-    ],
-    "cluster_origin": "codebook_v2"
-  },
-  {
-    "id": "quality_and_rebooking_anxiety",
-    "name": "Professional Consistency & Rebook Anxiety",
-    "definition": "Inconsistent execution or inability to rebook the same trusted technician makes repeat booking feel risky.",
-    "share_pct": 10.5,
-    "ci_low_pct": 8.6,
-    "ci_high_pct": 12.7,
-    "n": 90,
-    "representative_item_ids": [
-      "14e8c79787eafa89",
-      "f39bafe1b10f4a93",
-      "58d5d5482ce40433",
-      "e594fc7eaabf04c9",
-      "312c91ecd33288b4"
     ],
     "cluster_origin": "codebook_v2"
   },
@@ -107,7 +107,7 @@
     "definition": "Customer defaults to a regular maid, local technician, landlord contact, or society WhatsApp group instead of opening the app.",
     "share_pct": 1.4,
     "ci_low_pct": 0.8,
-    "ci_high_pct": 2.4,
+    "ci_high_pct": 2.5,
     "n": 12,
     "representative_item_ids": [
       "4a2ee10e02a428de",
@@ -135,10 +135,10 @@
     "id": "other",
     "name": "Other / General Feedback",
     "definition": "General praise, app bugs, or feedback without a specific repeat-booking barrier.",
-    "share_pct": 20.6,
+    "share_pct": 20.7,
     "ci_low_pct": 18.1,
-    "ci_high_pct": 23.5,
-    "n": 177,
+    "ci_high_pct": 23.6,
+    "n": 176,
     "representative_item_ids": [
       "f574f448c8eb0a88",
       "8784bf5b0be52047",

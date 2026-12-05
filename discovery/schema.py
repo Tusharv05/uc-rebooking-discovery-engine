@@ -156,7 +156,10 @@ EXTRACTION_COLUMNS: tuple[str, ...] = (
 )
 
 _WS_RE = re.compile(r"\s+")
-INSTAHELP_RE = re.compile(r"\binsta\s*(?:help|maid)\b", re.I)
+INSTAHELP_RE = re.compile(
+    r"\b(?:insta[\s-]*(?:help|maid|multiday|pack|service)|instant\s*help|multiday\s*(?:pack|service)|daily\s*maid|house\s*help\s*service|uc\s*maid)\b",
+    re.I,
+)
 
 
 def is_instahelp_text(text: str) -> bool:
